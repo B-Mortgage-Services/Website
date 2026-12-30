@@ -85,7 +85,7 @@
 
     var text = document.createElement('p');
     text.className = 'cookie-banner__text';
-    text.innerHTML = 'We use cookies to improve your experience and understand how our tools are used. ' +
+    text.innerHTML = 'This site uses cookies to improve your experience and understand how the tools are used. ' +
       'See our <a href="/cookie-policy/">Cookie Policy</a> and ' +
       '<a href="/images/privacy-policy.pdf" target="_blank">Privacy Policy</a>.';
 

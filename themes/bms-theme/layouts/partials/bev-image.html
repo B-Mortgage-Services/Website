@@ -12,7 +12,9 @@
   Never crop these or add borders, shadows or rounded corners.
 */}}
 {{ $portrait := gt .height .width }}
-{{ $sizes := cond $portrait "(max-width: 968px) 75vw, 440px" "(max-width: 968px) 94vw, 620px" }}
+{{/* Phones are told the picture is narrower than it is. Their screens are so
+     sharp that the full size looks no better, and it takes a second longer. */}}
+{{ $sizes := cond $portrait "(max-width: 600px) 50vw, (max-width: 968px) 75vw, 440px" "(max-width: 600px) 55vw, (max-width: 968px) 94vw, 620px" }}
 <img class="bev-image{{ if $portrait }} bev-image--portrait{{ end }}{{ if .photo }} bev-image--photo{{ end }}"
      src="/images/bev/{{ .name }}-960.webp"
      srcset="/images/bev/{{ .name }}-640.webp 640w, /images/bev/{{ .name }}-960.webp 960w, /images/bev/{{ .name }}-{{ .width }}.webp {{ .width }}w"

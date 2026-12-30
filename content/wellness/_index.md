@@ -1,5 +1,6 @@
 ---
-title: "Financial Wellness Check"
-description: "Check your mortgage readiness with our free Financial Wellness assessment. Get a personalised report in just 3 minutes."
+title: "Financial wellness check"
+seoTitle: "See how ready you are for a mortgage | B Mortgage Services"
+description: "A free three-minute check of how prepared your finances look. No impact on your credit score. It isn’t a lending decision."
 wellnessModal: true
 ---

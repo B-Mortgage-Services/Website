@@ -2,6 +2,7 @@ baseURL = 'https://bmortgageservices.co.uk/'
 languageCode = 'en-gb'
 title = 'B Mortgage Services'
 theme = 'bms-theme'
+disableKinds = ['taxonomy', 'term', 'RSS']
 
 [params]
   description = "I’m Bev, a mortgage and protection adviser in Gloucester. You’ll deal with me from the first chat onwards."

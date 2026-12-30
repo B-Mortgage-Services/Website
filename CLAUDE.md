@@ -319,7 +319,12 @@ curl -sI https://bmortgageservices.co.uk/contact/ | grep -i age
 ## Bev redesign (branch `bev-redesign`, from December 2026)
 
 The site is being rebuilt in Bev's own voice, in five phases, from a build plan
-Phil holds outside the repo. Phase 1 (look and shared parts) is done.
+Phil holds outside the repo. All five phases are built. What is left to decide or
+set up before launch is in `FOLLOW-UPS.md`.
+
+- **Voice:** "I", never "we". Bev works alone. Reviews are quoted exactly.
+- **Fees:** the answer to "Do you charge a fee?" is `feeAnswer` in `hugo.toml`.
+  Don't reword it without Openwork's approval.
 
 - **Colours:** terracotta `--terracotta` for buttons and links, `--garden-green`
   for large bands and secondary buttons, cream `--cream` for the page.
@@ -328,8 +333,14 @@ Phil holds outside the repo. Phase 1 (look and shared parts) is done.
 - **Type:** headings are Lora and Bev's sign-off is Caveat, both self-hosted in
   `themes/bms-theme/static/fonts/`.
 - **Shared parts:** `friend-note.html`, `bev-note.html`, `reviews.html` and
-  `closing-block.html`. `/shared-parts/` shows them all; delete it once phase 2
-  uses them.
+  `closing-block.html`, plus `chat-prompt.html` after every calculator result and
+  `bev-image.html` for the illustrations (never crop them or add borders).
+- **Calendly:** any `<a data-calendly href="…">` opens as a popup, and Calendly
+  loads only on that click (`bms-calendly.js`). The addresses are in `hugo.toml`.
+- **`/welcome/`** is the page employers share: noindex, not in the menu or sitemap.
+  Add a named version as `content/welcome/<name>.md` with `employerName`.
+- **Retired:** `/home-new/`, `/individuals/` and `/mortgages/` redirect to `/` in
+  `static/_redirects`. `/individuals/protection/` is still live.
 
 ## Enquiries
 
@@ -396,7 +407,7 @@ Browser (wellness-client.js)
 - `functions/api/` — Cloudflare Pages Function endpoints. `wellness-calculate.js` (POST handler), `wellness-pdf.js` (GET handler for PDF generation).
 - `functions/_utils/` — Shared modules (prefixed `_` so Cloudflare doesn't expose as routes). `scoring-engine.js` (~1000 lines, core algorithm), `supabase-client.js`, `risk-data.js`, `pdf-generator.js`, `pdf-template.js`.
 - `content/` — Hugo markdown content pages.
-- `static/images/` — Images, partner logos, and PDF downloads (privacy-policy.pdf, financial-wellness-brochure.pdf).
+- `static/images/` — Images, partner logos, Bev's illustrations (`bev/`), and privacy-policy.pdf.
 - `supabase/migrations/` — SQL schema for `wellness_reports` and `wellness_analytics` tables.
 - `netlify/` — Legacy Netlify Functions (kept for reference, no longer active).
 
@@ -406,14 +417,19 @@ The Hugo menu (`hugo.toml`) supports nested dropdowns. The header partial (`part
 
 ```
 Home
-Individuals (identifier: "individuals")
-  └─ Protection (/individuals/protection/)
+About Bev
+Mortgages
+  ├─ First-time buyers
+  ├─ Remortgaging
+  ├─ Moving home
+  └─ Buy-to-let
+Protection (/individuals/protection/)
 Employers
 Tools
   ├─ Affordability Calculator
   ├─ Budget Planner
-  └─ Financial Wellness
-Contact
+  ├─ Financial Wellness
+  └─ Overpayment Calculator
 ```
 
 To add a new child page: add a `[[menu.main]]` entry with `parent = "<identifier>"`, create `content/<section>/<page>/_index.md`, and add a layout at `themes/bms-theme/layouts/<section>/<page>/list.html`.
@@ -468,7 +484,7 @@ When LTI/DTI data is unavailable, `maxPossibleScore` decreases (72-90 range) so 
 
 ## SessionStorage Data Sharing
 
-The affordability calculator on `/individuals/` saves data to sessionStorage (`bms_affordability_data` key, 30-min expiry) which pre-fills the wellness modal form. Fields include income, property value, deposit, gross income, mortgage term, interest rate, and commitments.
+The affordability calculator saves data to sessionStorage (`bms_affordability_data` key, 30-min expiry) which pre-fills the wellness modal form. Fields include income, property value, deposit, gross income, mortgage term, interest rate, and commitments.
 
 The first-time buyer wizard writes the same key in the same shape (with `source: 'ftb-wizard'`), so the pre-fill works from either tool. If you change the shape, change both writers and `applySessionData()` in `wellness-client.js`, and update `content/cookie-policy/_index.md`.
 
@@ -613,28 +629,10 @@ Track what has been built, key decisions, and gotchas so future sessions can pic
 - `saveAffordabilityToSession()` captures: both incomes, property, deposit, mortgage term, interest rate, mortgage amount
 - Print function correctly labels "Maximum (up to 6x)"
 
-**Protection Page (`/individuals/protection/`)**
-- Full page with 7 sections: Hero, Why Protection is Non-Negotiable (19-day stat), Three Pillars (Life/Critical Illness/Income Protection), Safety Net Graphic (dark section), Shortfall Calculator, Complex Lives Callout, Final CTA
-- Interactive shortfall calculator with editable text input (monthly outgoings, default £2,500) + range slider (time off work, 1–24 months, default 6)
-- Calculator updates dynamically: monthly void, SSP percentage bar, and N-month total risk
-- Added to nav menu as dropdown child under Individuals (`identifier` + `parent` pattern in `hugo.toml`)
-- Layout: `themes/bms-theme/layouts/individuals/protection/list.html`
-- Content: `content/individuals/protection/_index.md`
-
-**Employer Page Enhancements**
-- Company Insights Banner: dark gradient section targeting HR managers about anonymised employee data insights (3 feature cards)
-- Trust Bar: partner logos with welcoming message for employer audience
-- Orange CTA Banner: "Ready to Get Started?" with condensed 3-step process
-- Merged 4 compliance cards (Independent, Regulated & Confidential) into "How This Benefits Your Organisation" section (now 8 cards)
-- Commented out redundant sections: "Support Across Every Stage", "Easy for Employers", "Independent, Regulated & Confidential"
-- All "Request Employer Information Pack" buttons changed to "Download Info Pack" pointing to `/images/financial-wellness-brochure.pdf`
-
 **Broken Link Audit & Fixes (Feb 2026)**
-- `/employers/brochure/` → direct PDF download (`/images/financial-wellness-brochure.pdf`)
 - `/refer/` → `/contact/` (no referral page exists yet)
 - `/privacy/` and `/privacy-policy/` → `/images/privacy-policy.pdf` (placeholder PDF)
 - Contact page email typo fixed: `bmortgagesolutions` → `bmortgageservices`
-- Contact page employer brochure: removed `/static/` prefix from path
 - Calendly URL typo: `enquity` → `enquiry` (employers page, 2 instances)
 - Removed `/terms/` and `/complaints/` from footer (no content yet)
 

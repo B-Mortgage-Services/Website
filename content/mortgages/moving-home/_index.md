@@ -1,5 +1,5 @@
 ---
-title: "Moving Home Mortgage Advice"
-description: "Moving house? We'll help you work out whether to take your mortgage with you or switch, what early repayment charges could mean, and how much you could borrow next."
-seoTitle: "Moving Home: Mortgage Advice When You Move | B Mortgage Services"
+title: "Moving home"
+seoTitle: "Moving home and your mortgage | Bev at B Mortgage Services"
+description: "Selling, buying and sorting the mortgage? I’ll work out whether to take your mortgage with you or start a new one, and what you could borrow next."
 ---

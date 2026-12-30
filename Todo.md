@@ -1,5 +1,8 @@
 # Website Todo
 
+> **December 2026:** the Bev redesign replaced most of the pages mentioned below.
+> Current items are in `FOLLOW-UPS.md`. This list is kept for its history.
+
 ## Trust Bar — Employer Logo Permissions
 
 Need to seek authority from each employer before displaying their logos on the site.

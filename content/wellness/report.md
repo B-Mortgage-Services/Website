@@ -1,5 +1,10 @@
 ---
-title: "Your Financial Wellness Report"
-description: "View your personalised Financial Wellness Report — mortgage readiness score, financial runway, protection analysis, and next steps."
+title: "Your financial wellness report"
+seoTitle: "Your financial wellness report | B Mortgage Services"
+description: "Your personal financial wellness report."
+# Personal pages: keep them out of search engines.
+noindex: true
+sitemap:
+  disable: true
 layout: "report"
 ---

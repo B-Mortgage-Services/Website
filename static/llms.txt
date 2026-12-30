@@ -1,27 +1,22 @@
 # B Mortgage Services
 
-> Expert mortgage and protection advice for individuals and employers across the UK.
+> Mortgage and protection advice from Bev House in Gloucester, UK.
 
-B Mortgage Services is a UK-based mortgage broker offering personalised mortgage and protection advice. The firm has access to a wide range of lenders and specialises in first-time buyers, home movers, remortgaging, and clients with self-employed or otherwise complex income.
+B Mortgage Services is run by Bev House, a mortgage and protection adviser. Clients deal with Bev from the first chat onwards. Bev arranges mortgages from a wide range of lenders for first-time buyers, home movers, people remortgaging, landlords, and people who are self-employed or have complex income.
 
-## Services
+## What Bev helps with
 
-### For Individuals
-- Mortgage advice (first-time buyers, remortgaging, home movers)
+- First-time buyer mortgages, remortgaging and moving home
 - Self-employed, contractor and complex income cases
-- Buy-to-let and property investment
+- Buy-to-let mortgages
 - Protection (life cover, income protection, critical illness cover)
-- Mortgage & Financial Wellness Check
-
-### For Employers
-- Employee financial wellness programmes
-- Workplace mortgage and protection clinics
-- Financial Wellness Check as an employee benefit — at no cost to the organisation
+- Talks and private chats for employers' teams, at no cost to the employer
 
 ## Fees
 
-- No fee for residential mortgage advice.
-- £295 for buy-to-let mortgage advice.
+- No fee for advising on or arranging a mortgage for the home you live in.
+- £295 for buy-to-let mortgages.
+- In both cases Bev also receives a commission from the lender when the mortgage completes.
 
 ## Free Tools
 
@@ -51,6 +46,7 @@ A free three-minute assessment scoring financial preparedness across four pillar
 ## Pages
 
 - Home: https://bmortgageservices.co.uk/
+- About Bev: https://bmortgageservices.co.uk/about/
 - First-time buyers: https://bmortgageservices.co.uk/mortgages/first-time-buyers/
 - Remortgaging: https://bmortgageservices.co.uk/mortgages/remortgage/
 - Moving home: https://bmortgageservices.co.uk/mortgages/moving-home/

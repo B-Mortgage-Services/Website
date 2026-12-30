@@ -1,6 +1,7 @@
 ---
-title: "Overpayment Calculator"
-description: "See exactly how overpaying your mortgage could save you thousands in interest and cut years off your term."
+title: "Overpayment calculator"
+seoTitle: "Mortgage overpayment calculator | B Mortgage Services"
+description: "See how paying a little extra could reduce the interest you pay and shorten your mortgage."
 layout: "list"
 wellnessModal: true
 ---

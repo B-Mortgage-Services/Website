@@ -1,5 +1,5 @@
 ---
-title: "Remortgage Advice: Is Your Deal Ending?"
-description: "Mortgage deal coming to an end? Before you accept your lender's offer, we'll compare your options and help you decide whether switching makes sense."
-seoTitle: "Remortgage Advice: Is Your Deal Ending? | B Mortgage Services"
+title: "Remortgaging"
+seoTitle: "Is your mortgage deal ending? | Bev at B Mortgage Services"
+description: "Mortgage deal coming to an end? Let’s have a look before you sign anything. If staying put is the best option, I’ll tell you."
 ---

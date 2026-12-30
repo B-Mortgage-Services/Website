@@ -1,4 +1,5 @@
 ---
 title: "Protection"
-description: "Protect your mortgage and family with tailored life insurance, critical illness cover, and income protection solutions."
+seoTitle: "Protecting your home and family | Bev at B Mortgage Services"
+description: "Three honest questions about what would happen to the mortgage if you couldn’t work, were seriously ill or died, and what we can do about them."
 ---
