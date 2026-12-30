@@ -183,7 +183,7 @@
           Lenders weigh income type, credit history, dependants and existing
           commitments differently, and some will lend considerably more than
           others on identical figures. Finding which one suits your
-          circumstances is the part an adviser does.
+          circumstances is the part I do.
         </div>
       </div>
 
@@ -224,7 +224,7 @@
               <span>8%</span>
             </div>
           </div>
-          <div class="form-hint">An assumption for the estimate, not a rate we are offering.</div>
+          <div class="form-hint">An assumption for the estimate, not a rate I’m offering.</div>
         </div>
 
         {{/* GOV.UK: relief applies only if "you and anyone else you're buying
@@ -236,7 +236,7 @@
             <span>
               <strong>Everyone buying this home is a first-time buyer.</strong>
               First-time buyer stamp duty relief only applies if that is true of
-              every buyer, so we assume standard rates until you confirm it.
+              every buyer, so this assumes standard rates until you confirm it.
             </span>
           </label>
         </div>
@@ -291,7 +291,7 @@
              Calendly needs a name and email to book anyway, so asking here
              costs the visitor no extra typing — it saves them some. */}}
         <div class="ftb-capture" id="ftbCapture">
-          <h3 class="ftb-capture__title">What would you like to do next?</h3>
+          <h3 class="ftb-capture__title">Numbers only tell you so much. Want to talk it through?</h3>
           <p class="ftb-capture__intro">
             Leave your details once, then choose. Either way your figures come
             with you, so you won't have to go through them again.
@@ -339,7 +339,7 @@
             </div>
 
             <p class="ftb-capture__privacy">
-              We use your details to respond to this enquiry. See our
+              I’ll use these details to reply to you. See the
               <a href="/images/privacy-policy.pdf" target="_blank">privacy policy</a>.
             </p>
           </form>
@@ -347,12 +347,9 @@
 
         <div class="ftb-capture ftb-capture--done" id="ftbCaptureSuccess" hidden>
           <h3 class="ftb-capture__title">Thank you</h3>
-          {{/* Deliberately "an adviser will email" and not "check your inbox":
-               nothing in this project sends email yet, so a human does it.
-               If automated sending is built, update this copy with it. */}}
+          {{/* Bev replies by hand: nothing here emails the visitor automatically. */}}
           <p id="ftbCaptureSuccessMsg">
-            Your figures are with us. An adviser will email your results shortly,
-            with a note on what they mean for you.
+            Your figures have come straight to me. I’ll email you shortly, with a note on what they mean for you.
           </p>
         </div>
 
@@ -408,7 +405,7 @@
     action: 'email'   // which summary button was pressed: 'email' or 'call'
   };
 
-  var CALENDLY_URL = 'https://calendly.com/bev-shaw/mortgage-advice';
+  var CALENDLY_URL = {{ site.Params.calendlyChat }};
 
   var root = null;
 
@@ -931,8 +928,8 @@
         $('ftbCapture').hidden = true;
         $('ftbCaptureSuccess').hidden = false;
         $('ftbCaptureSuccessMsg').textContent = wantsCall
-          ? 'Your figures are with us. Pick a time that suits you in the calendar — your adviser will have your results in front of them.'
-          : 'Your figures are with us. An adviser will email your results shortly, with a note on what they mean for you.';
+          ? 'Your figures have come straight to me. Pick a time that suits you in the calendar, and I’ll have them in front of me when we talk.'
+          : 'Your figures have come straight to me. I’ll email you shortly, with a note on what they mean for you.';
 
         if (wantsCall) openCalendly(name, email);
       })
@@ -941,26 +938,14 @@
         restoreButtonLabels();
         setButtonsDisabled(false);
         showCaptureError(err.message === 'Failed to fetch'
-          ? 'We could not reach the server. Please try again, or call 01452 925209.'
+          ? 'Sorry, that didn’t send. Please try again, or ring me on 01452 925209.'
           : err.message);
       });
   }
 
-  /**
-   * Calendly's popup, the same widget the rest of the site uses, pre-filled so
-   * nobody retypes what they just gave us. If the widget script has not loaded
-   * (blocked, offline), fall back to opening the booking page directly rather
-   * than leaving the button doing nothing.
-   */
+  /** The booking window, pre-filled so nobody retypes what they just gave. */
   function openCalendly(name, email) {
-    if (typeof Calendly !== 'undefined' && Calendly.initPopupWidget) {
-      Calendly.initPopupWidget({
-        url: CALENDLY_URL,
-        prefill: { name: name, email: email }
-      });
-    } else {
-      window.open(CALENDLY_URL, '_blank', 'noopener');
-    }
+    BMSCalendly.open({ url: CALENDLY_URL, prefill: { name: name, email: email } });
   }
 
   function setButtonsDisabled(disabled) {

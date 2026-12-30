@@ -1,17 +1,10 @@
-{{ define "head" }}
-<!-- Calendly widget -->
-<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-{{ end }}
-
 {{ define "main" }}
 
 <!-- Hero Section -->
 <section class="page-header page-header--ambient">
   <div class="container">
-    <span class="page-header__eyebrow">Financial Planning Tool</span>
-    <h1>Mortgage Overpayment Calculator</h1>
-    <p class="page-header__subtitle">See exactly how overpaying your mortgage could save you thousands in interest and cut years off your term.</p>
+    <h1>What difference would overpaying make?</h1>
+    <p class="page-header__subtitle">See how paying a little extra could reduce the interest you pay and shorten your mortgage.</p>
   </div>
 </section>
 
@@ -183,13 +176,10 @@
 
       <!-- ===== ACTION BUTTONS ===== -->
       <div class="overpayment-calc__actions" id="overpaymentActions" style="display: none;">
+        {{ partial "chat-prompt.html" . }}
         <button type="button" class="btn btn--outline btn--large" onclick="printOverpaymentResults()">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
           Print Results
-        </button>
-        <button type="button" class="btn btn--primary btn--large" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/bev-shaw/mortgage-advice'});return false;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-          Book a Call
         </button>
       </div>
 
@@ -216,11 +206,11 @@
           </svg>
         </div>
         <div class="wellness-banner__text">
-          <h3 class="wellness-banner__title">Get Your Full Financial Picture</h3>
-          <p class="wellness-banner__desc">Our free Financial Wellness Assessment scores your mortgage readiness across 4 key areas and gives you a personalised action plan.</p>
+          <h3 class="wellness-banner__title">How ready are you for a mortgage?</h3>
+          <p class="wellness-banner__desc">The free wellness check looks at four areas of your finances and gives you a report with things to work on.</p>
         </div>
         <button type="button" class="btn btn--primary btn--large" onclick="if(typeof openWellnessModal==='function'){openWellnessModal({source:'overpayment-calc'})}else{window.location='/wellness/'}">
-          Start Assessment
+          Check how ready I am
           <svg class="btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </button>
       </div>

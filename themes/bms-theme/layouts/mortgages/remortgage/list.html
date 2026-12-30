@@ -1,12 +1,10 @@
 {{ define "main" }}
 
-<!-- 6.1 Hero with deal-end selector -->
-<section class="mhero">
-  <div class="container">
-    <div class="mhero__inner">
-      <span class="mhero__eyebrow">Remortgaging</span>
-      <h1 class="mhero__title">Is your mortgage deal coming to an end?</h1>
-      <p class="mhero__sub">Before you accept the rate your current lender offers, it&rsquo;s worth checking what else is available. We&rsquo;ll look at your circumstances, compare your options and help you decide whether switching makes sense, or whether staying put is the better choice.</p>
+<section class="bhero">
+  <div class="container bhero__grid bhero__grid--text">
+    <div class="bhero__text">
+      <h1 class="bhero__title">Is your deal coming to an end? Let’s have a look before you sign anything.</h1>
+      <p class="bhero__lead">If staying put is the best option, I’ll tell you. If it isn’t, I’ll sort the switch.</p>
 
       {{/*
         Deal-end selector.
@@ -20,6 +18,7 @@
         <h2 class="deal-end__label" id="deal-end-label">When does your current deal end?</h2>
 
         <ul class="deal-end__options" role="list" aria-labelledby="deal-end-label">
+          <li><a class="deal-end__option" href="/contact/?topic=remortgage">I’m already one of Bev’s clients</a></li>
           <li><a class="deal-end__option" href="/contact/?topic=remortgage&amp;deal_end=0-3m"
                  data-value="0-3m"
                  data-message="Now is a good time to look. Many lenders let you secure a new deal in advance, so let’s get your options lined up before your rate changes."
@@ -30,11 +29,11 @@
                  data-button="Review my mortgage">3&ndash;6 months</a></li>
           <li><a class="deal-end__option" href="/contact/?topic=remortgage&amp;deal_end=6-12m"
                  data-value="6-12m"
-                 data-message="You’re nicely ahead. We can talk now and set a reminder to review your options at the right time."
+                 data-message="You’re nicely ahead. We can talk now, and I’ll set a reminder to review your options at the right time."
                  data-button="Set up my review">6&ndash;12 months</a></li>
           <li><a class="deal-end__option" href="/contact/?topic=remortgage&amp;deal_end=12m%2B"
                  data-value="12m+"
-                 data-message="Plenty of time. If you’d like, we’ll get in touch when you’re closer to the end of your deal. You could also check whether overpaying could save you money."
+                 data-message="Plenty of time. If you’d like, I’ll get in touch when you’re closer to the end of your deal. You could also check whether overpaying could save you money."
                  data-button="Remind me later">More than 12 months</a></li>
           <li><a class="deal-end__option" href="/contact/?topic=remortgage&amp;deal_end=unknown"
                  data-value="unknown"
@@ -46,11 +45,7 @@
         <div class="deal-end__result" id="deal-end-result" role="status" aria-live="polite" hidden></div>
       </div>
 
-      <p class="mhero__alt">Not sure where to start? <a href="/contact/">Talk to an adviser
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a></p>
-      <!-- INPUT NEEDED: Q11 — sends people to the contact form, as specified.
-           Collecting an email for a deal-end reminder is a later option. -->
+      <p class="bhero__note">Not sure where to start? <a href="/contact/">Have a chat with Bev</a>. The first chat is free and won’t affect your credit score.</p>
     </div>
   </div>
 </section>
@@ -74,7 +69,7 @@
 </section>
 
 <!-- 6.3 Stay or switch -->
-<section class="section section--off-white">
+<section class="section section--white">
   <div class="container container--narrow">
     <h2>Stay with your lender, or switch?</h2>
     <p>You usually have two options when a deal ends. Neither is automatically better. The right choice depends on your circumstances.</p>
@@ -98,16 +93,14 @@
       </div>
     </div>
 
-    <!-- INPUT NEEDED: Q3 — this sentence depends on confirming that you advise on
-         and arrange product transfers. -->
-    <p>We can advise on both, so you get an honest comparison rather than a sales pitch. If staying with your lender is the better option, we&rsquo;ll tell you.</p>
+    <p>I can advise on both, so you get an honest comparison rather than a sales pitch. If staying with your lender is the better option, I’ll tell you.</p>
   </div>
 </section>
 
 <!-- 6.4 What we'll look at -->
 <section class="section">
   <div class="container container--narrow">
-    <h2>What we&rsquo;ll look at with you</h2>
+    <h2>What I’ll look at with you</h2>
     <ul class="tick-list">
       <li>What your current lender is offering you</li>
       <li>Whether other lenders could offer a better overall deal (including fees, not just the rate)</li>
@@ -124,9 +117,9 @@
   "heading" "How it works"
   "variant" "compact"
   "steps" (slice
-    (dict "title" "Tell us about your current mortgage." "body" "A short call, or send us your latest mortgage statement.")
-    (dict "title" "We compare your options." "body" "Including your current lender’s offer, so you see the full picture.")
-    (dict "title" "We handle the switch." "body" "If changing makes sense, we manage the application and keep you updated through to completion."))
+    (dict "title" "Tell me about your current mortgage." "body" "A short call, or send me your latest mortgage statement.")
+    (dict "title" "I compare your options." "body" "Including your current lender’s offer, so you see the full picture.")
+    (dict "title" "I handle the switch." "body" "If changing makes sense, I manage the application and keep you updated through to completion."))
   "button" (dict "label" "Review my mortgage" "url" "/contact/?topic=remortgage")
 ) }}
 
@@ -143,7 +136,6 @@
 
 <!-- 6.7 Reviews -->
 {{ partial "reviews.html" (dict
-  "heading" "Why our clients come back to us"
   "preferTags" (slice "remortgage" "existing-client")) }}
 
 <!-- 6.8 Remortgage questions -->
@@ -153,29 +145,18 @@
     (dict "q" "When should I start looking at remortgaging?"
           "a" "Ideally three to six months before your current deal ends. Many lenders let you secure a new rate up to six months in advance, and if rates fall before you complete, it&rsquo;s sometimes possible to switch to a lower one.")
     (dict "q" "Will I have to pay an early repayment charge?"
-          "a" "If you leave your deal before it ends, you&rsquo;ll usually pay an early repayment charge, often a percentage of the amount you owe. Most people time their remortgage so the new deal starts when the old one ends. We&rsquo;ll check this for you.")
+          "a" "If you leave your deal before it ends, you&rsquo;ll usually pay an early repayment charge, often a percentage of the amount you owe. Most people time their remortgage so the new deal starts when the old one ends. I’ll check this for you.")
     (dict "q" "Can I borrow more when I remortgage?"
-          "a" "Often, yes, for example for home improvements, subject to affordability and the lender&rsquo;s criteria. If you&rsquo;re thinking of using extra borrowing to pay off other debts, talk to us first: it can increase the total you pay back over time, and the debt becomes secured on your home.")
+          "a" "Often, yes, for example for home improvements, subject to affordability and the lender&rsquo;s criteria. If you&rsquo;re thinking of using extra borrowing to pay off other debts, talk to me first: it can increase the total you pay back over time, and the debt becomes secured on your home.")
     (dict "q" "Does remortgaging affect my credit score?"
-          "a" "Switching to a new lender usually involves a hard credit check at the full application stage. Staying with your current lender often doesn&rsquo;t. Talking to us doesn&rsquo;t affect your credit score.")
+          "a" "Switching to a new lender usually involves a hard credit check at the full application stage. Staying with your current lender often doesn&rsquo;t. Talking to me doesn&rsquo;t affect your credit score.")
     (dict "q" "Is an interest-only mortgage a good way to lower my monthly costs?"
-          "a" "Interest-only mortgages can reduce monthly outgoings, but they require a significant deposit and a proven repayment vehicle to pay off the capital at the end of the term. With an interest-only mortgage, your monthly payments do not reduce the amount you owe. We will assess whether this is a suitable and sustainable option for your long-term goals.")
+          "a" "Interest-only mortgages can reduce monthly outgoings, but they require a significant deposit and a proven repayment vehicle to pay off the capital at the end of the term. With an interest-only mortgage, your monthly payments do not reduce the amount you owe. I will assess whether this is a suitable and sustainable option for your long-term goals.")
     (dict "q" "Do you charge a fee?"
-          "a" "Not for residential mortgage advice. If you&rsquo;re remortgaging the home you live in, there&rsquo;s no fee from us. A fee of &pound;295 applies to buy-to-let mortgages. We&rsquo;ll always confirm any fee with you in writing before you commit to anything."))
+          "a" site.Params.feeAnswer))
 ) }}
-<!-- INPUT NEEDED: Q4 — confirm the fee policy wording. -->
 
-<!-- 6.9 Final CTA -->
-<section class="cta-band">
-  <div class="container">
-    <h2>Let&rsquo;s check your mortgage is still working for you</h2>
-    <p>A quick, free review now could save you from drifting onto a higher rate later.</p>
-    <p class="section-actions">
-      <a href="/contact/?topic=remortgage" class="btn btn--white btn--large">Review my mortgage</a>
-      <a href="/contact/" class="btn btn--outline-white btn--large">Talk to an adviser</a>
-    </p>
-  </div>
-</section>
+{{ partial "closing-block.html" (dict "url" "/contact/?topic=remortgage") }}
 
 {{ partial "risk-warning.html" . }}
 
@@ -220,6 +201,8 @@
   }
 
   for (var i = 0; i < options.length; i++) {
+    // The first option has no message: it is an ordinary link.
+    if (!options[i].hasAttribute('data-message')) continue;
     options[i].addEventListener('click', function (e) {
       e.preventDefault();
       select(this);

@@ -1,17 +1,10 @@
-{{ define "head" }}
-<!-- Calendly widget -->
-<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-{{ end }}
-
 {{ define "main" }}
 
 <!-- Hero Section -->
 <section class="page-header page-header--ambient">
   <div class="container">
-    <span class="page-header__eyebrow">Financial Planning Tool</span>
-    <h1>Affordability &amp; Moving Cost Calculator</h1>
-    <p class="page-header__subtitle">Get an instant estimate based on your income. Lenders typically offer between 3.5x and 4.5x your annual salary, with some considering up to 6x subject to eligibility.</p>
+    <h1>What could you borrow, and what would moving cost?</h1>
+    <p class="page-header__subtitle">Get a rough idea based on your income. Lenders typically offer between 3.5x and 4.5x your annual salary, with some considering up to 6x subject to eligibility.</p>
   </div>
 </section>
 
@@ -253,22 +246,15 @@
       </div>
     </div>
 
+    {{ partial "chat-prompt.html" . }}
+
     <div class="calculator-actions">
-      <button type="button" class="btn btn--primary btn--large" onclick="openQuoteModal()">
+      <button type="button" class="btn btn--secondary btn--large" onclick="openQuoteModal()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
           <polyline points="22,6 12,13 2,6"/>
         </svg>
-        Get Quote
-      </button>
-      <button type="button" class="btn btn--secondary btn--large" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/bev-shaw/mortgage-advice'});return false;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
-          <line x1="16" y1="2" x2="16" y2="6"/>
-          <line x1="8" y1="2" x2="8" y2="6"/>
-          <line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
-        Book a Call
+        Send my figures to Bev
       </button>
       <button type="button" class="btn btn--outline btn--large" onclick="printCalculatorResults()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -293,11 +279,11 @@
           </svg>
         </div>
         <div class="wellness-banner__text">
-          <h3 class="wellness-banner__title">How Resilient Are Your Finances?</h3>
-          <p class="wellness-banner__desc">You've crunched the numbers on affordability. Now check your full financial wellness &mdash; including protection, savings resilience, and what happens if life throws a curveball.</p>
+          <h3 class="wellness-banner__title">How ready are you for a mortgage?</h3>
+          <p class="wellness-banner__desc">You’ve looked at what you could borrow. The wellness check looks at the rest: your savings, your protection, and how you’d cope if something changed.</p>
         </div>
         <button type="button" class="btn btn--primary btn--large" onclick="openWellnessModal({ source: 'affordability-calculator-banner' })">
-          Get Your Free Wellness Score
+          Check how ready I am
         </button>
       </div>
     </div>
@@ -317,8 +303,8 @@
 
     <!-- Email Form View -->
     <div class="quote-modal__form" id="modalEmailForm">
-      <h3 class="quote-modal__title">Request Your Quote</h3>
-      <p class="quote-modal__subtitle">Fill in your details and we'll be in touch within 24 hours</p>
+      <h3 class="quote-modal__title">Send your figures to Bev</h3>
+      <p class="quote-modal__subtitle">Leave your details and I’ll be in touch within 24 hours.</p>
 
       <form id="quoteEmailForm" onsubmit="submitQuoteForm(event)">
         <div class="form-group">
@@ -346,7 +332,7 @@
         <div data-bms-captcha style="margin-bottom: 1rem;"></div>
 
         <button type="submit" class="btn btn--primary btn--large btn--full">
-          Send My Request
+          Send to Bev
           <svg class="btn__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <line x1="22" y1="2" x2="11" y2="13"/>
             <polygon points="22 2 15 22 11 13 2 9 22 2"/>
@@ -354,7 +340,7 @@
         </button>
       </form>
 
-      <p class="quote-modal__privacy">Your information is secure and will only be used to provide your quote.</p>
+      <p class="quote-modal__privacy">I’ll only use these details to reply to you.</p>
     </div>
 
     <!-- Success View -->
@@ -365,8 +351,8 @@
           <polyline points="22 4 12 14.01 9 11.01"/>
         </svg>
       </div>
-      <h3 class="quote-modal__title">Request Sent!</h3>
-      <p class="quote-modal__subtitle">Thank you for your enquiry. We'll be in touch within 24 hours with your personalised quote.</p>
+      <h3 class="quote-modal__title">Thank you</h3>
+      <p class="quote-modal__subtitle">That’s come straight to me, and I’ll be in touch within 24 hours.</p>
       <button type="button" class="btn btn--primary" onclick="closeQuoteModal()">Close</button>
     </div>
   </div>
@@ -1054,7 +1040,7 @@ function submitQuoteForm(event) {
     btn.disabled = false;
     btn.innerHTML = originalHTML;
     BMSCaptcha.reset(quoteForm);
-    alert('Sorry, there was a problem sending your request. Please try calling us on 01452 925209.');
+    alert('Sorry, that didn’t send. Please try again, or ring me on 01452 925209.');
   });
 }
 

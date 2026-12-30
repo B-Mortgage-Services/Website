@@ -1,8 +1,3 @@
-{{ define "head" }}
-  <!-- Report page fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-{{ end }}
-
 {{ define "main" }}
 <div class="report-page" id="report-page">
 
@@ -17,9 +12,9 @@
   <!-- Error state (hidden by default) -->
   <div class="report-error" id="report-error" style="display:none;">
     <div class="report-error__inner">
-      <h2>Report Not Found</h2>
+      <h1>I can’t find that report</h1>
       <p>This report may have expired or the link may be invalid.</p>
-      <a href="/wellness/" class="btn btn--primary">Take the Assessment</a>
+      <a href="/wellness/" class="btn btn--primary">Do the wellness check</a>
     </div>
   </div>
 

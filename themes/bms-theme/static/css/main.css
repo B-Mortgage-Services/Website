@@ -7751,7 +7751,7 @@ video.wellness-cta-overlay__media {
 }
 
 .report-title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 2.75rem);
   font-weight: 700;
   color: var(--white);
@@ -7773,7 +7773,7 @@ video.wellness-cta-overlay__media {
 
 /* Section headings */
 .report-section__heading {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
   color: var(--brand-charcoal);
@@ -7828,7 +7828,7 @@ video.wellness-cta-overlay__media {
 }
 
 .report-score-hero__category {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--white);
@@ -8238,7 +8238,7 @@ video.wellness-cta-overlay__media {
 }
 
 .report-cta__title {
-  font-family: 'Playfair Display', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--white);
@@ -9793,3 +9793,7 @@ main p a:not(.btn), .prose li a { text-decoration: underline; text-underline-off
 .contact-thanks { padding: var(--space-xl); background: var(--cream); border-left: 6px solid var(--garden-green); font-size: 1.2rem; color: var(--text-primary); }
 /* Honeypot: off-screen rather than display:none, which some bots detect. */
 .bms-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* --- After a calculator or wellness result --- */
+.chat-prompt { width: 100%; margin: var(--space-xl) 0; padding: var(--space-xl) var(--space-lg); background: var(--cream); border-radius: var(--radius-lg); text-align: center; }
+.chat-prompt p { margin-bottom: var(--space-md); font-family: var(--font-display); font-size: 1.35rem; line-height: 1.35; color: var(--text-primary); }

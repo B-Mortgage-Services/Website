@@ -382,8 +382,8 @@
 
     if (recs.length < 2) {
       recs.push({
-        title: 'Book a Mortgage Review',
-        text: 'You\u2019re in a strong position. A professional mortgage review can help you find the best rates and products for your situation, potentially saving thousands over your mortgage term.'
+        title: 'Have a chat with Bev',
+        text: 'You\u2019re in a strong position. I can go through your plans with you and explain which mortgages might suit you.'
       });
     }
 
@@ -659,9 +659,9 @@
 
     // CTA
     html += '<div class="report-cta">';
-    html += '<h3 class="report-cta__title">Ready to Take the Next Step?</h3>';
-    html += '<p class="report-cta__text">Book a free, no-obligation consultation. We\'ll review your report, discuss your goals, and create a personalised action plan.</p>';
-    html += '<a href="https://calendly.com/bmortgageservices" class="btn btn--primary report-cta__btn" target="_blank" rel="noopener">Book a Free Consultation</a>';
+    html += '<h3 class="report-cta__title">Numbers only tell you so much. Want to talk it through?</h3>';
+    html += '<p class="report-cta__text">The first chat is free. Bring this report and I\u2019ll go through it with you.</p>';
+    html += '<a href="https://calendly.com/bev-shaw/mortgage-advice" class="btn btn--primary report-cta__btn" target="_blank" rel="noopener" data-calendly>Have a chat with Bev</a>';
     html += '<p class="report-cta__contact">bmortgageservices.co.uk &middot; info@bmortgageservices.co.uk</p>';
     html += '</div>';
 

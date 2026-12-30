@@ -1099,8 +1099,8 @@ module.exports = function renderHTML(data) {
 
     <!-- CTA -->
     <div class="cta">
-      <h3>Ready to Take the Next Step?</h3>
-      <p>Book a free, no-obligation consultation. We'll review your report, discuss your goals, and create a personalised action plan.</p>
+      <h3>Numbers only tell you so much. Want to talk it through?</h3>
+      <p>The first chat is free. Bring this report and I’ll go through it with you.</p>
       <div class="cta__contact">bmortgageservices.co.uk &middot; info@bmortgageservices.co.uk</div>
     </div>
 

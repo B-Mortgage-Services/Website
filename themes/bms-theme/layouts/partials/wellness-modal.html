@@ -82,7 +82,7 @@
       <div class="form-group" id="gross-income-group">
         <label>Your gross annual salary (before tax) (&pound;) <span class="form-label__optional">(optional)</span></label>
         <input type="number" id="gross-annual-income" placeholder="e.g. 45000" class="form-input">
-        <p class="form-hint">Your salary before tax and deductions. If left blank, we'll estimate from your take-home pay.</p>
+        <p class="form-hint">Your salary before tax and deductions. If left blank, this will be estimated from your take-home pay.</p>
       </div>
 
       <div class="form-group">
@@ -299,7 +299,7 @@
         <label>Email (Optional) - Receive your report and occasional mortgage tips</label>
         <input type="email" id="user-email" placeholder="your.email@example.com" class="form-input">
         <p class="form-hint">
-          We respect your privacy. By providing your email, you consent to receive your wellness report and occasional helpful mortgage information. You can unsubscribe anytime. See our <a href="/images/privacy-policy.pdf" style="color: var(--terracotta);" target="_blank">privacy policy</a>.
+          I respect your privacy. By providing your email, you consent to receive your wellness report and occasional helpful mortgage information. You can unsubscribe anytime. See our <a href="/images/privacy-policy.pdf" style="color: var(--terracotta);" target="_blank">privacy policy</a>.
         </p>
       </div>
 
@@ -312,7 +312,7 @@
     <!-- Step 4: Perception Check -->
     <div class="wellness-step" id="step-4" style="display: none;">
       <h3 style="margin-bottom: 1.5rem;">One Last Thing...</h3>
-      <p style="margin-bottom: 2rem; color: var(--text-secondary);">Before we crunch the numbers, we'd like to know what you <em>think</em>.</p>
+      <p style="margin-bottom: 2rem; color: var(--text-secondary);">Before the numbers, I’d like to know what you <em>think</em>.</p>
 
       <div class="form-group">
         <label>If you or your partner couldn't work from tomorrow, how many months do you think your savings could cover your mortgage/rent and essential bills?</label>
@@ -328,7 +328,7 @@
 
       <div style="background: var(--cream); padding: 1.5rem; border-radius: var(--radius-lg); margin-top: 2rem;">
         <p style="font-size: 0.9rem; color: var(--text-secondary); margin: 0;">
-          <strong>Why we ask:</strong> This helps us show you how your perception compares to reality &mdash; many people are surprised by the gap.
+          <strong>Why I ask:</strong> This helps show how your perception compares to reality &mdash; many people are surprised by the gap.
         </p>
       </div>
 
@@ -464,7 +464,7 @@
       <div class="results-section" style="border-bottom: none; padding-bottom: 0;">
         <div id="report-actions" style="text-align: center; padding: 1.5rem; background: var(--cream); border-radius: var(--radius-lg);">
           <h3 class="results-section__heading">Save Your Results</h3>
-          <p style="font-size: 0.9rem; margin-bottom: 1rem;">Share your results or download a detailed report to discuss with an adviser.</p>
+          <p style="font-size: 0.9rem; margin-bottom: 1rem;">Share your results or download a detailed report to talk through with me.</p>
           <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
             <a id="view-full-report-btn" class="btn btn--primary" href="#" style="display: none;" target="_blank" rel="noopener">View Full Report</a>
             {{/* <button id="share-report-btn" class="btn btn--secondary" style="display: none;">Share Report Link</button> */}}
@@ -476,8 +476,8 @@
         </div>
 
         <div style="text-align: center; padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--medium-grey);">
-          <p style="margin-bottom: 1rem;">Want to discuss your results with an expert?</p>
-          <a href="/contact/" class="btn btn--primary">Book a Free Consultation &rarr;</a>
+          {{ partial "chat-prompt.html" . }}
+          <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 1rem;">Your score is an indication of financial preparedness — it isn’t a mortgage eligibility score or lending decision.</p>
           <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 1rem;">This assessment is indicative only and does not guarantee mortgage acceptance.</p>
         </div>
       </div>
