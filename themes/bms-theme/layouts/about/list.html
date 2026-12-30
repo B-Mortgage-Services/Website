@@ -1,11 +1,73 @@
-{{/* First part only, so the menu link works. Phase 2 builds the full page. */}}
 {{ define "main" }}
-<header class="page-header">
-  <div class="container">
-    <h1>A bit about me</h1>
-    <p class="page-header__subtitle">I’m Bev. I’m a mortgage and protection adviser, a homeowner, and a mum with a young family.</p>
+
+<section class="bhero">
+  <div class="container bhero__grid bhero__grid--portrait">
+    <div class="bhero__text prose">
+      <h1 class="bhero__title">A bit about me</h1>
+      <p class="bhero__lead">I’m Bev. I’m a mortgage and protection adviser, a homeowner, and a mum with a young family.</p>
+      <p>I know what it’s like to make big decisions about money and home while everything else is going on. That’s a large part of why I work the way I do. There’s no jargon and there are no silly questions, and you won’t be made to feel you should already know this.</p>
+    </div>
+    <div class="bhero__picture">
+      {{ partial "bev-image.html" (dict "name" "bev-portrait" "width" 1086 "height" 1448 "alt" "Bev House" "photo" true) }}
+    </div>
   </div>
-</header>
+</section>
+
+<section class="section--white">
+  <div class="container container--narrow prose">
+    <h2>Why it’s just me</h2>
+    <p>My business began as part of Brunsdon Financial, and today I own and run it myself. I’ve kept it small because I like knowing the people I look after. You won’t be passed around, and you won’t have to explain yourself twice.</p>
+
+    <h2>How I look at things</h2>
+    <p>A mortgage is only part of the story. I also want to know what your month looks like once it’s paid, and what would happen if one of you was ill or couldn’t work. Sometimes that leads to cover. Sometimes it’s just a good conversation to have had.</p>
+
+    <h2>The people I help</h2>
+    <p>First-time buyers. Families who’ve outgrown their house. People who work for themselves and have been told it’s complicated. Clients who bought their first home with me and are back for the next one.</p>
+
+    <div class="section-actions">
+      <a href="/contact/" class="btn btn--primary btn--large">Have a chat with Bev</a>
+      <button type="button" class="btn btn--outline btn--large" id="share-page" hidden>Send this page to a friend</button>
+    </div>
+    <p id="share-status" class="smallprint" role="status"></p>
+
+    <ul class="facts">
+      <li>Based in Gloucester</li>
+      <li>Appointed representative of The Openwork Partnership</li>
+      <li>Mortgages from a wide range of lenders</li>
+      <li>Evening appointments on request</li>
+    </ul>
+  </div>
+</section>
+
 {{ partial "reviews.html" (dict) }}
 {{ partial "closing-block.html" . }}
+
+{{ end }}
+
+{{ define "scripts" }}
+<script>
+/* Share menu where there is one, "Copy link" everywhere else. */
+(function () {
+  'use strict';
+  var btn = document.getElementById('share-page');
+  var status = document.getElementById('share-status');
+  var url = location.origin + location.pathname;
+
+  if (navigator.share) {
+    btn.addEventListener('click', function () {
+      navigator.share({ title: 'Meet Bev, mortgage adviser', text: 'Someone thought you’d get on with Bev.', url: url })
+        .catch(function () {}); // closing the menu is not an error
+    });
+  } else {
+    btn.textContent = 'Copy link';
+    btn.addEventListener('click', function () {
+      var done = function () { status.textContent = 'Link copied. Paste it into a message to your friend.'; };
+      var failed = function () { status.textContent = 'Copy this link: ' + url; };
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, failed);
+      else failed();
+    });
+  }
+  btn.hidden = false;
+})();
+</script>
 {{ end }}

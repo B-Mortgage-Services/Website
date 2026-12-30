@@ -1,15 +1,14 @@
 baseURL = 'https://bmortgageservices.co.uk/'
 languageCode = 'en-gb'
-title = 'B Mortgage Services | Expert Mortgage & Protection Advice'
+title = 'B Mortgage Services'
 theme = 'bms-theme'
 
 [params]
-  description = "Expert mortgage and protection advice for individuals and employers. Access to a wide range of lenders."
+  description = "I’m Bev, a mortgage and protection adviser in Gloucester. You’ll deal with me from the first chat onwards."
   author = "B Mortgage Services"
   phone = "01452 925209"
   email = "info@bmortgageservices.co.uk"
   address = "39 Teddington Gardens, Gloucester, GL4 6RL"
-  tagline = "We Make Your Mortgage Simple"
   brandOrange = "#F15B28"
   brandCharcoal = "#2D2A28"
   # Openwork financial promotion sign-off date, e.g. "6 October 2026".
@@ -17,6 +16,12 @@ theme = 'bms-theme'
   # shows "xx/xx/xxxx". Fill this in once the pages are approved and the real
   # date appears site-wide. INPUT NEEDED: Q13
   financialPromotionApprovalDate = ""
+  # Bev's booking pages
+  calendlyChat = "https://calendly.com/bev-shaw/mortgage-advice"
+  calendlyWorkplace = "https://calendly.com/bev-shaw/workplace-advice-enquiry"
+  # The answer to "Do you charge a fee?" on every page. Agreed wording: change
+  # it here only, and only with Openwork's approval.
+  feeAnswer = "There’s no fee for advising on or arranging a mortgage for the home you live in. For buy-to-let, the fee is £295. In both cases I also receive a commission from the lender when your mortgage completes. I’ll confirm any fee in writing before you commit to anything."
   # Cloudflare Turnstile (captcha) site key, public by design. This one is
   # Cloudflare's TEST key, which passes everybody. LAUNCH BLOCKER: replace it
   # with the real key and set the matching TURNSTILE_SECRET_KEY.

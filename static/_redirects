@@ -1,5 +1,13 @@
 # Cloudflare Pages redirects
 # https://developers.cloudflare.com/pages/configuration/redirects/
 
+# Retired pages. Exact addresses only: /individuals/protection/ must keep working.
+/home-new     /  301
+/home-new/    /  301
+/individuals  /  301
+/individuals/ /  301
+/mortgages    /  301
+/mortgages/   /  301
+
 # Wellness report pages — rewrite dynamic report IDs to static HTML
 /wellness/report/:id  /wellness/report.html  200

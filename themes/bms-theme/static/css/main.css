@@ -9652,3 +9652,127 @@ main li p a:not(.btn),
 .shortfall-calc__bar-labels > span:nth-child(2),
 #barVoidPercent,
 #calcTotalLabel { color: #B91C1C !important; }
+
+/* ================================================
+   PAGES IN BEV'S VOICE (phases 2 to 4)
+   ================================================ */
+
+/* --- Hero with one of Bev's pictures --- */
+.bhero {
+  background: var(--cream);
+  padding: calc(var(--header-h) + var(--space-2xl)) 0 var(--space-3xl);
+}
+.bhero__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: var(--space-2xl);
+  align-items: center;
+}
+.bhero__grid--portrait { grid-template-columns: 1.3fr 1fr; }
+.bhero__grid--text { display: block; max-width: 56rem; }
+.bhero__title { font-size: clamp(1.9rem, 3.6vw, 2.75rem); margin-bottom: var(--space-lg); }
+.bhero__lead { font-size: 1.15rem; }
+.bhero__actions { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: var(--space-lg) 0 var(--space-md); }
+.bhero__note { margin: 0; font-size: 0.95rem; }
+.bhero__picture { display: flex; justify-content: center; }
+
+/* Painted on cream paper: multiply lets the paper sink into the page. */
+.bev-image { width: 100%; height: auto; mix-blend-mode: multiply; }
+.bev-image--portrait { width: auto; max-width: 100%; max-height: 38rem; }
+.bev-image--photo { mix-blend-mode: normal; }
+
+@media (max-width: 968px) {
+  .bhero { padding: calc(var(--header-h) + var(--space-lg)) 0 var(--space-2xl); }
+  .bhero__grid, .bhero__grid--portrait { grid-template-columns: 1fr; gap: var(--space-lg); }
+  .bev-image--portrait { max-height: 60vh; }
+}
+@media (max-width: 480px) {
+  .bhero__title { font-size: 1.75rem; margin-bottom: var(--space-md); }
+  .bhero__lead { font-size: 1.0625rem; }
+  .bhero__actions .btn { width: 100%; }
+}
+
+/* --- Text --- */
+.prose h2 { margin: var(--space-2xl) 0 var(--space-md); }
+.prose > h2:first-child { margin-top: 0; }
+.prose h3 { margin: var(--space-xl) 0 var(--space-sm); font-size: 1.3rem; }
+.prose p, .prose li { color: var(--text-primary); }
+.prose ul, .prose ol { margin: 0 0 var(--space-lg) 1.4rem; }
+.prose li { margin-bottom: var(--space-sm); }
+.prose .smallprint { color: var(--text-secondary); }
+.container--narrow > h2 { margin-bottom: var(--space-lg); }
+.section--short { padding: var(--space-3xl) 0; }
+
+.welcome-strip {
+  padding: var(--space-lg) 0;
+  background: var(--white);
+  border-top: 1px solid var(--medium-grey);
+  border-bottom: 1px solid var(--medium-grey);
+  text-align: center;
+}
+.welcome-strip p { margin: 0; color: var(--text-primary); }
+
+/* --- Plain links, each with one line --- */
+.plain-links { list-style: none; margin: 0; border-top: 1px solid var(--medium-grey); }
+.plain-links li { padding: var(--space-md) 0; border-bottom: 1px solid var(--medium-grey); }
+.plain-links a {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.plain-links span { display: block; color: var(--text-secondary); }
+
+/* --- Numbered steps --- */
+.steps { list-style: none; margin: 0; counter-reset: step; }
+.prose .steps { margin: 0 0 var(--space-lg); }
+.steps li {
+  position: relative;
+  padding: 0 0 var(--space-lg) 3.25rem;
+  counter-increment: step;
+  color: var(--text-primary);
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.1rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  border: 2px solid var(--garden-green);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: calc(2.1rem - 4px);
+  text-align: center;
+  color: var(--garden-green);
+}
+
+.questions { list-style: none; margin: 0 0 var(--space-lg); }
+.questions li {
+  margin-bottom: var(--space-md);
+  padding-left: var(--space-lg);
+  border-left: 3px solid var(--brand-orange);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.facts, .prose .facts {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-sm) var(--space-xl);
+  margin: var(--space-2xl) 0 0;
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--cream);
+  border: 1px solid var(--medium-grey);
+}
+.facts li { margin: 0; }
+.btn[hidden] { display: none; }
+.testimonials-section { background: var(--cream); }
+main p a:not(.btn), .prose li a { text-decoration: underline; text-underline-offset: 2px; }

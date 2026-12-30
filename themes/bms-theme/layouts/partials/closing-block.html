@@ -1,9 +1,16 @@
-{{/* Closing block for the foot of a page. Takes no parameters. */}}
+{{/*
+  Closing block for the foot of a page.
+
+  Pass a dict with url to send the button somewhere other than /contact/:
+    {{ partial "closing-block.html" (dict "url" "/contact/?topic=moving") }}
+*/}}
+{{ $url := "/contact/" }}
+{{ if reflect.IsMap . }}{{ with .url }}{{ $url = . }}{{ end }}{{ end }}
 <section class="cta-band">
   <div class="container">
     <h2>Not sure where to start? That’s fine. Most people aren’t.</h2>
     <div class="section-actions">
-      <a href="/contact/" class="btn btn--white btn--large">Have a chat with Bev</a>
+      <a href="{{ $url }}" class="btn btn--white btn--large">Have a chat with Bev</a>
     </div>
   </div>
 </section>

@@ -1,0 +1,21 @@
+{{/*
+  One of Bev's pictures, served as WebP at the right size for the screen.
+
+  Params:
+    name   (string, required) file name without size, e.g. "bev-kitchen-laptop"
+    alt    (string, required)
+    width, height (ints, required) full size of the original
+    photo  (bool) true for a photograph. The illustrations are painted on
+           cream paper and blend into the page; a photo must not.
+    lazy   (bool) true when it is not the main picture at the top of a page
+
+  Never crop these or add borders, shadows or rounded corners.
+*/}}
+{{ $portrait := gt .height .width }}
+{{ $sizes := cond $portrait "(max-width: 968px) 75vw, 440px" "(max-width: 968px) 94vw, 620px" }}
+<img class="bev-image{{ if $portrait }} bev-image--portrait{{ end }}{{ if .photo }} bev-image--photo{{ end }}"
+     src="/images/bev/{{ .name }}-960.webp"
+     srcset="/images/bev/{{ .name }}-640.webp 640w, /images/bev/{{ .name }}-960.webp 960w, /images/bev/{{ .name }}-{{ .width }}.webp {{ .width }}w"
+     sizes="{{ $sizes }}"
+     width="{{ .width }}" height="{{ .height }}" alt="{{ .alt }}"
+     {{ if .lazy }}loading="lazy"{{ else }}fetchpriority="high"{{ end }} decoding="async">
