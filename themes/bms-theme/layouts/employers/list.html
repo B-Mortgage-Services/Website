@@ -1,544 +1,68 @@
-{{ define "head" }}
-<!-- Calendly widget -->
-<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-{{ end }}
-
 {{ define "main" }}
 
-<!-- Hero Section -->
-<section class="page-header page-header--ambient">
-  <div class="container">
-    <span class="page-header__eyebrow">For Employers</span>
-    <h1>Expert Mortgage Navigation for Your Most Valued Asset: Your People</h1>
-    <p class="page-header__subtitle">Buying a home or remortgaging is one of the biggest financial decisions your employees will ever make. Clear, unbiased mortgage guidance helps reduce stress, build confidence, and support long-term wellbeing.</p>
-    <div class="hero__actions" style="justify-content: center; margin-top: 2rem;">
-      <a href="{{ "images/financial-wellness-brochure.pdf" | relURL }}" class="btn btn--primary btn--large" download>Download Info Pack</a>
-      <a href="/wellness/" class="btn btn--secondary btn--large">See How It Works for Employees</a>
+<section class="bhero">
+  <div class="container bhero__grid bhero__grid--portrait">
+    <div class="bhero__text">
+      <h1 class="bhero__title">Someone your team can ask about mortgages</h1>
+      <p class="bhero__lead">Buying a home or facing a higher mortgage payment is stressful, and people bring that to work. I come in, or join online, answer questions in plain English, and offer a private chat to anyone who wants one.</p>
+      <div class="bhero__actions">
+        <a href="{{ site.Params.calendlyWorkplace }}" target="_blank" rel="noopener" data-calendly class="btn btn--primary btn--large">Arrange a quick call</a>
+      </div>
+      <p class="bhero__note">Three in five employees say money worries affect their ability to do their job. Source: <a href="https://maps.org.uk/en/publications/evidence-hub/topic-overviews/workplace" target="_blank" rel="noopener">Money and Pensions Service</a>.</p>
+    </div>
+    <div class="bhero__picture">
+      {{ partial "bev-image.html" (dict "name" "bev-workplace-talk" "width" 1024 "height" 1536 "alt" "Illustration of Bev talking to a group of colleagues at their workplace") }}
     </div>
   </div>
 </section>
 
-<!-- Why Mortgage Support Section -->
 <section class="section--white">
-  <div class="container">
-    <div class="wellness-grid">
-      <div class="wellness-content">
-        <h2>Why Mortgage Support Belongs in the Workplace</h2>
-        <p>Money worries are one of the most common sources of stress for working adults. For many employees, buying a first home, moving house, or dealing with rising mortgage costs creates uncertainty that impacts wellbeing, focus, and productivity.</p>
-        <p>Providing access to clear, unbiased mortgage guidance demonstrates genuine care — and helps employees make informed decisions with confidence.</p>
-        <div class="wellness-features" style="margin-top: 2rem;">
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text">One of the biggest financial commitments employees will ever make</span>
-          </div>
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text">Mortgage stress often coincides with major life changes</span>
-          </div>
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text">Clarity reduces anxiety and distraction</span>
-          </div>
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text">Practical support strengthens engagement and retention</span>
-          </div>
-        </div>
-      </div>
-      <div class="wellness-mockup">
-        <img src="{{ "images/clientmeeting3.png" | relURL }}" alt="Financial Wellness for Employees" class="wellness-mockup__image" style="max-width: 380px; width: 100%; margin: 0 auto; display: block;">
-      </div>
-    </div>
-    <p class="compliance-footer__warning" style="text-align: center; margin-top: 2rem;"><strong>Your home may be repossessed if you do not keep up repayments on your mortgage.</strong></p>
+  <div class="container container--narrow prose">
+    <h2>Who you’d be introducing</h2>
+    <p>I’m Bev. I run my own mortgage and protection business in Gloucester, and several large employers already point their people to me. Your team will deal with me every time, not a call centre.</p>
+
+    <h2>What I can do</h2>
+    <ul>
+      <li><strong>A lunchtime talk.</strong> About 30 minutes, in person or online, with time for questions.</li>
+      <li><strong>Drop-in chats.</strong> Short, private conversations for anyone who’d like one.</li>
+      <li><strong>A link to share.</strong> One page your team can use whenever they need it.</li>
+    </ul>
+
+    <h2>Talks people ask for</h2>
+    <ul>
+      <li>What’s actually going on with mortgage rates?</li>
+      <li>Buying your first home: where do you start?</li>
+      <li>Your deal is ending. What now?</li>
+      <li>What happens to the mortgage if you can’t work?</li>
+    </ul>
   </div>
 </section>
 
-<!-- Non-Standard Mortgages -->
-<section class="section--cream">
-  <div class="container container--narrow">
-    <div class="text-center">
-      <h2>Mortgages Are Rarely &ldquo;Standard.&rdquo; Your Team Isn&rsquo;t Either.</h2>
-      <p style="max-width: 700px; margin: 1rem auto 0; font-size: 1.1rem;">Our highly experienced advisers can help your team navigate many complicated situations to alleviate the stress and distraction that comes with managing complicated financial matters.</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 2rem;">
-        <span class="pill">
-          <svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-          </svg>
-          International Talent
-        </span>
-        <span class="pill">
-          <svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="12" y1="1" x2="12" y2="23"/>
-            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-          </svg>
-          Complex Incomes
-        </span>
-        <span class="pill">
-          <svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="23 4 23 10 17 10"/>
-            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-          </svg>
-          Major Life Transitions
-        </span>
-        <span class="pill">
-          <svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-          </svg>
-          Limited Financial Experience
-        </span>
-        <span class="pill">
-          <svg class="pill__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-            <circle cx="12" cy="10" r="3"/>
-          </svg>
-          Relocating
-        </span>
-      </div>
-      <p style="margin-top: 2rem; font-size: 1.1rem;">Our <strong style="color: var(--terracotta);">friendly</strong>, <strong style="color: var(--terracotta);">empathetic</strong> and <strong style="color: var(--terracotta);">knowledgeable</strong> advisers are on hand every step of the way.</p>
-    </div>
+<section>
+  <div class="container container--narrow prose">
+    <h2>What it costs</h2>
+    <p>Nothing for you as the employer. For your team, the first chat is free, and there’s no fee for advice on the home they live in. Buy-to-let advice is £295. In both cases I receive a commission from the lender when a mortgage completes.</p>
+
+    <h2>What you’ll see</h2>
+    <p>Nothing about individuals. I won’t tell you who has been in touch, what they earn or what we talked about.</p>
   </div>
 </section>
 
-<!-- Why Financial Wellness is a Strategic Priority -->
 <section class="section--white">
-  <div class="container">
-    <div class="wellness-grid">
-      <div class="wellness-content">
-        <h2>Why <span style="color: var(--terracotta);">Financial Wellness</span> Is a Strategic Priority</h2>
-        <p>Most employees are one life event away from a financial crisis. When your team is distracted by mortgage hurdles or a lack of &ldquo;runway,&rdquo; your productivity suffers.</p>
-        <div class="wellness-features" style="margin-top: 2rem;">
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text"><strong>The Resilience Gap:</strong> The UK average financial runway is just <strong style="color: var(--terracotta);">19 days</strong>.</span>
-          </div>
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text"><strong>The Protection Risk:</strong> A 35-year-old male non-smoker has a <strong style="color: var(--terracotta);">24% chance</strong> of being unable to work for 2 months or more over a 25-year mortgage term. Over a 35-year term, this rises to <strong style="color: var(--terracotta);">54%</strong>.* </span>
-          </div>
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text"><strong>The Reality Check:</strong> Our Wellness Report charts your employees&rsquo; income if they are unable to work, helping them understand the real financial impact.</span>
-          </div>
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text"><strong>The Retention Factor:</strong> Supporting employees through major life milestones &mdash; like buying their first home &mdash; builds deep loyalty and reduces long-term recruitment costs.</span>
-          </div>
-        </div>
-      </div>
-      <div class="wellness-mockup">
-        <img src="{{ "images/wellness-app2.png" | relURL }}" alt="Financial wellness as a strategic priority" class="wellness-mockup__image" style="max-width: 380px; width: 100%; margin: 0 auto; display: block;">
-      </div>
+  <div class="container container--narrow prose">
+    <h2>What happens next</h2>
+    <ol class="steps">
+      <li>We have a quick call.</li>
+      <li>We choose a talk or a drop-in day.</li>
+      <li>You share my page. Your people decide the rest.</li>
+    </ol>
+    <div class="section-actions">
+      <a href="{{ site.Params.calendlyWorkplace }}" target="_blank" rel="noopener" data-calendly class="btn btn--primary btn--large">Arrange a quick call</a>
     </div>
-    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 1rem;">*Source: LV=, <em>Risk Reality Calculator</em>, based on a 35-year-old male non-smoker.</p>
+    <p class="smallprint">This service provides access to information and guidance. Mortgage advice is provided only following a full personal assessment. Employer involvement is limited to signposting only.</p>
   </div>
 </section>
 
-<!-- Financial Wellness Difference -->
-<section class="section--cream">
-  <div class="container">
-    <div class="wellness-grid">
-      <div class="wellness-mockup">
-        <div class="wellness-infographic">
-          <div class="wellness-infographic__gauge">
-            <img src="{{ "images/wellness-dial.png" | relURL }}" alt="Wellness score dial" class="wellness-infographic__dial-img" width="500" height="270"/>
-            <div class="wellness-infographic__score">
-              <span class="wellness-infographic__score-value">72</span>
-              <span class="wellness-infographic__score-max">/ 100</span>
-            </div>
-          </div>
-          <div class="wellness-infographic__pillar wellness-infographic__pillar--tl">
-            <div class="wellness-infographic__pillar-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
-                <path d="M9 22V12h6v10"/>
-              </svg>
-            </div>
-            <strong class="wellness-infographic__pillar-name">Mortgage Eligibility</strong>
-            <span class="wellness-infographic__pillar-detail">Employment &bull; Credit &bull; LTI &bull; DTI</span>
-          </div>
-          <div class="wellness-infographic__pillar wellness-infographic__pillar--tr">
-            <div class="wellness-infographic__pillar-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="12" y1="1" x2="12" y2="23"/>
-                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-              </svg>
-            </div>
-            <strong class="wellness-infographic__pillar-name">Affordability &amp; Budget</strong>
-            <span class="wellness-infographic__pillar-detail">Deposit / LTV &bull; Monthly Surplus</span>
-          </div>
-          <div class="wellness-infographic__pillar wellness-infographic__pillar--bl">
-            <div class="wellness-infographic__pillar-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              </svg>
-            </div>
-            <strong class="wellness-infographic__pillar-name">Financial Resilience</strong>
-            <span class="wellness-infographic__pillar-detail">Emergency Fund Runway</span>
-          </div>
-          <div class="wellness-infographic__pillar wellness-infographic__pillar--br">
-            <div class="wellness-infographic__pillar-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-              </svg>
-            </div>
-            <strong class="wellness-infographic__pillar-name">Protection Readiness</strong>
-            <span class="wellness-infographic__pillar-detail">Life &bull; Income &bull; Critical Illness</span>
-          </div>
-        </div>
-      </div>
-      <div class="wellness-content">
-        <h2>More Than Mortgage Advice — A Financial Wellness Approach</h2>
-        <p>Unlike traditional workplace mortgage schemes, our approach starts with understanding the employee's wider financial position — not just how much they can borrow.</p>
-        <p>Employees receive a personalised Financial Wellness &amp; Mortgage Readiness Report highlighting:</p>
-        <div class="wellness-features" style="margin-top: 1.5rem;">
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text">Mortgage eligibility indicators</span>
-          </div>
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text">Sustainable affordability comfort zone</span>
-          </div>
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text">Financial resilience and savings buffers</span>
-          </div>
-          <div class="wellness-feature">
-            <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            <span class="wellness-feature__text">Personal protection considerations</span>
-          </div>
-        </div>
-        <p style="margin-top: 1.5rem;">This helps employees make balanced decisions that support both short-term needs and long-term wellbeing.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Company Insights Banner -->
-<section class="employer-insights-banner">
-  <div class="container container--narrow">
-    <div class="text-center">
-      <h2 style="color: var(--white);">We Understand the Individual.<br>Our Insights Help You Understand Your Team.</h2>
-      <p style="max-width: 750px; margin: 1.5rem auto 0; font-size: 1.1rem; color: rgba(255,255,255,0.9);">Every employee who completes a Financial Wellness Assessment provides valuable, <strong>fully anonymised</strong> data. We analyse this across your workforce to surface company-wide insights — helping you tailor internal support, identify trends, and direct resources where they matter most.</p>
-      <div class="insights-features">
-        <div class="insights-feature">
-          <svg class="insights-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-          </svg>
-          <span>Spot trends in low protection levels across departments</span>
-        </div>
-        <div class="insights-feature">
-          <svg class="insights-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
-          </svg>
-          <span>Identify low savings and resilience gaps before they become crises</span>
-        </div>
-        <div class="insights-feature">
-          <svg class="insights-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>
-          </svg>
-          <span>Offer targeted advice clinics on the topics your team actually needs</span>
-        </div>
-      </div>
-      <p style="margin-top: 2rem; font-size: 0.95rem; color: rgba(255,255,255,0.7);">All data is aggregated and anonymised — no individual employee information is ever shared with employers.</p>
-    </div>
-  </div>
-</section>
-
-<!-- Trust Bar — Employer Partners — COMMENTED OUT: Need employer authority before displaying logos
-<section class="partners-section partners-section--employers">
-  <div class="container">
-    <p class="partners-title" style="font-size: 1rem; margin-bottom: 0.5rem;">Join these forward-thinking organisations already supporting their teams</p>
-    <div class="partners-logos">
-      <div class="partner-logo">
-        <img src="{{ "images/partners/altair.webp" | relURL }}" alt="Altair">
-      </div>
-      <div class="partner-logo">
-        <img src="{{ "images/partners/fatface.png" | relURL }}" alt="FatFace">
-      </div>
-      <div class="partner-logo">
-        <img src="{{ "images/partners/ntu.png" | relURL }}" alt="Nottingham Trent University">
-      </div>
-      <div class="partner-logo">
-        <img src="{{ "images/partners/Sopra.png" | relURL }}" alt="Sopra Steria">
-      </div>
-      <div class="partner-logo">
-        <img src="{{ "images/partners/Target.png" | relURL }}" alt="Target">
-      </div>
-    </div>
-  </div>
-</section>
--->
-
-<!-- Ready to Get Started CTA -->
-<section class="cta-banner">
-  <div class="container">
-    <h2>Ready to Get Started?</h2>
-    <div class="cta-steps">
-      <div class="cta-step">
-        <span class="cta-step__number">1</span>
-        <strong class="cta-step__title">We Provide</strong>
-        <p class="cta-step__text">A digital Financial Wellness Check and all promotional materials.</p>
-      </div>
-      <div class="cta-step">
-        <span class="cta-step__number">2</span>
-        <strong class="cta-step__title">You Share</strong>
-        <p class="cta-step__text">Share the link with employees via your internal communications.</p>
-      </div>
-      <div class="cta-step">
-        <span class="cta-step__number">3</span>
-        <strong class="cta-step__title">They Access</strong>
-        <p class="cta-step__text">Employees access confidential support independently whenever they need it.</p>
-      </div>
-    </div>
-    <p style="margin-bottom: 2rem;"><strong>No</strong> system integration, <strong>no</strong> payroll involvement, and <strong>no</strong> ongoing admin.</p>
-    <div class="d-flex justify-center gap-2" style="flex-wrap: wrap;">
-      <a href="{{ "images/financial-wellness-brochure.pdf" | relURL }}" class="btn btn--white btn--large" download>Download Info Pack</a>
-      <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/bev-shaw/workplace-advice-enquiry'});return false;" class="btn btn--secondary btn--large" style="border-color: white; color: white;">Arrange an Introductory Call</a>
-    </div>
-  </div>
-</section>
-
-{{/* Support for Every Life Stage — commented out
-<section class="section--cream">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2>Support Across Every Stage of Homeownership</h2>
-      <p style="max-width: 700px; margin: 1rem auto 0; font-size: 1.1rem;">Our workplace service supports employees across a wide range of circumstances.</p>
-    </div>
-
-    <div class="services-grid">
-      <article class="card card--bordered">
-        <h3 class="card__title">First-Time Buyers</h3>
-        <p class="card__text">Navigating deposits and affordability for employees taking their first step onto the property ladder.</p>
-      </article>
-
-      <article class="card card--bordered">
-        <h3 class="card__title">Home Movers</h3>
-        <p class="card__text">Support for employees moving home or relocating for work opportunities.</p>
-      </article>
-
-      <article class="card card--bordered">
-        <h3 class="card__title">Remortgaging</h3>
-        <p class="card__text">Helping employees navigate interest rate changes and find better deals.</p>
-      </article>
-
-      <article class="card card--bordered">
-        <h3 class="card__title">Variable Income</h3>
-        <p class="card__text">Specialist support for employees with bonuses, commissions, or multiple income sources.</p>
-      </article>
-
-      <article class="card card--bordered">
-        <h3 class="card__title">Life Changes</h3>
-        <p class="card__text">Guidance during major life events such as family growth or relationship changes.</p>
-      </article>
-
-      <article class="card card--bordered">
-        <h3 class="card__title">Protection Planning</h3>
-        <p class="card__text">Ensuring employees have appropriate cover to protect their homes and families.</p>
-      </article>
-    </div>
-
-    <p class="text-center" style="margin-top: 2rem; color: var(--text-secondary);">Support is inclusive, confidential, and tailored — recognising that no two financial situations are the same.</p>
-  </div>
-</section>
-*/}}
-
-<!-- Employer Benefits -->
-<section class="employer-highlight">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2>How This Benefits Your Organisation</h2>
-      <p style="max-width: 700px; margin: 1rem auto 0; font-size: 1.1rem; color: rgba(255,255,255,0.85);">Providing access to mortgage and financial wellbeing support helps employers demonstrate meaningful care while strengthening their overall benefits offering.</p>
-    </div>
-    
-    <div class="services-grid">
-      <article class="card">
-        <h3 class="card__title">Supports Financial Wellbeing</h3>
-        <p class="card__text">Reduces money-related stress that impacts productivity and focus.</p>
-      </article>
-      
-      <article class="card">
-        <h3 class="card__title">Improves Engagement</h3>
-        <p class="card__text">Strengthens employee retention and satisfaction with meaningful benefits.</p>
-      </article>
-      
-      <article class="card">
-        <h3 class="card__title">Enhances Employer Brand</h3>
-        <p class="card__text">Stand out with specialised financial wellness support that demonstrates genuine care.</p>
-      </article>
-      
-      <article class="card">
-        <h3 class="card__title">No Cost to Employees</h3>
-        <p class="card__text">Premium service provided at zero cost to your team members.</p>
-      </article>
-
-      <article class="card">
-        <h3 class="card__title">FCA Regulated</h3>
-        <p class="card__text">Comprehensive mortgage advice from a wide panel of lenders, fully regulated by the FCA.</p>
-      </article>
-
-      <article class="card">
-        <h3 class="card__title">Fully Confidential</h3>
-        <p class="card__text">All employee conversations and financial details remain completely private.</p>
-      </article>
-
-      <article class="card">
-        <h3 class="card__title">No Employer Reporting</h3>
-        <p class="card__text">No individual employee data is ever shared back to your organisation.</p>
-      </article>
-
-      <article class="card">
-        <h3 class="card__title">No Obligation</h3>
-        <p class="card__text">Employees remain in full control — no pressure, no obligation to proceed.</p>
-      </article>
-    </div>
-    <p class="text-center" style="margin-top: 2rem; font-size: 0.95rem; color: rgba(255,255,255,0.7);">Your organisation provides access — employees remain in control.</p>
-  </div>
-</section>
-
-{{/* Easy for Employers — absorbed into CTA banner above
-<section class="process-section">
-  <div class="container">
-    <h2>Easy for Employers. Valuable for Employees.</h2>
-    <p class="text-center" style="max-width: 600px; margin: 0 auto 3rem;">Our workplace mortgage service is designed to be simple to introduce and easy to promote internally.</p>
-    <div class="process-steps">
-      <div class="process-step">
-        <div class="process-step__number">1</div>
-        <h3 class="process-step__title">We Provide</h3>
-        <p class="process-step__text">A digital Financial Wellness Check and all promotional materials.</p>
-      </div>
-      <div class="process-step">
-        <div class="process-step__number">2</div>
-        <h3 class="process-step__title">You Share</h3>
-        <p class="process-step__text">Share the link with employees via your internal communications.</p>
-      </div>
-      <div class="process-step">
-        <div class="process-step__number">3</div>
-        <h3 class="process-step__title">They Access</h3>
-        <p class="process-step__text">Employees access confidential support independently whenever they need it.</p>
-      </div>
-    </div>
-    <p class="text-center" style="margin-top: 2rem; font-size: 1.1rem;"><strong style="color: var(--terracotta);">No</strong> system integration, <strong style="color: var(--terracotta);">no</strong> payroll involvement, and <strong style="color: var(--terracotta);">no</strong> ongoing admin.</p>
-  </div>
-</section>
-*/}}
-
-<!-- Lunch & Learn Section -->
-<section class="section--cream" id="lunch-learn">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2>Lunch &amp; Learn Sessions</h2>
-      <p style="max-width: 700px; margin: 1rem auto 0; font-size: 1.1rem;">Educational workshops to tackle the current UK economic climate and empower your workforce.</p>
-    </div>
-    
-    <div class="services-grid">
-      <article class="card card--bordered">
-        <h3 class="card__title">Mortgage Myths &amp; The Current Market</h3>
-        <p class="card__text">A 30-minute deep dive into what is actually happening with UK interest rates. Why the "headline" rates in the news might not apply to them, and how to prepare for a renewal 6 months in advance.</p>
-        <p style="font-size: 0.875rem; color: var(--terracotta); font-weight: 600;">Stops "water cooler panic" about interest rates</p>
-      </article>
-      
-      <article class="card card--bordered">
-        <h3 class="card__title">The First-Time Buyer's Roadmap</h3>
-        <p class="card__text">Aimed at younger staff or those currently renting. How to build a "mortgage-ready" credit score, the truth about deposit sizes, and an explanation of modern schemes like Shared Ownership.</p>
-        <p style="font-size: 0.875rem; color: var(--terracotta); font-weight: 600;">Highly engaging for Gen Z and Millennial employees</p>
-      </article>
-      
-      <article class="card card--bordered">
-        <h3 class="card__title">Protecting Your Paycheck</h3>
-        <p class="card__text">Addressing the "It won't happen to me" mindset. The difference between what your employer provides (Death in Service) and what you actually need to keep your home if you're ill.</p>
-        <p style="font-size: 0.875rem; color: var(--terracotta); font-weight: 600;">Directly relates to employee financial resilience</p>
-      </article>
-      
-      <article class="card card--bordered">
-        <h3 class="card__title">Remortgaging Without the Stress</h3>
-        <p class="card__text">Perfect for employees with existing mortgages. When to start looking (the 6-month window), how to avoid expensive Standard Variable Rates, and how to potentially release equity.</p>
-        <p style="font-size: 0.875rem; color: var(--terracotta); font-weight: 600;">Can save employees hundreds per month</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-{{/* Independent, Regulated & Confidential — merged into How This Benefits Your Organisation
-<section class="section--white">
-  <div class="container container--narrow">
-    <div class="text-center">
-      <h2>Independent, Regulated &amp; Confidential</h2>
-      <div class="wellness-features" style="display: inline-block; text-align: left; margin-top: 2rem;">
-        <div class="wellness-feature">
-          <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-          <span class="wellness-feature__text">FCA-regulated mortgage advice from a wide range of lenders</span>
-        </div>
-        <div class="wellness-feature">
-          <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0110 0v4"/>
-          </svg>
-          <span class="wellness-feature__text">Employee conversations are fully confidential</span>
-        </div>
-        <div class="wellness-feature">
-          <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/>
-            <line x1="1" y1="1" x2="23" y2="23"/>
-          </svg>
-          <span class="wellness-feature__text">No reporting back to employers</span>
-        </div>
-        <div class="wellness-feature">
-          <svg class="wellness-feature__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="20 6 9 17 4 12"/>
-          </svg>
-          <span class="wellness-feature__text">No obligation to proceed</span>
-        </div>
-      </div>
-      <p style="margin-top: 2rem; color: var(--text-secondary);">Your organisation provides access — employees remain in control.</p>
-    </div>
-  </div>
-</section>
-*/}}
-
-<!-- Final CTA -->
-<section class="cta-banner" id="contact">
-  <div class="container">
-    <h2>Support Your Employees at One of Life's Biggest Financial Moments</h2>
-    <p>No obligation. No cost to employees. Simply clear, supportive guidance.</p>
-    <div class="d-flex justify-center gap-2" style="flex-wrap: wrap;">
-      <a href="{{ "images/financial-wellness-brochure.pdf" | relURL }}" class="btn btn--white btn--large" download>Download Info Pack</a>
-      <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/bev-shaw/workplace-advice-enquiry'});return false;" class="btn btn--secondary btn--large" style="border-color: white; color: white;">Arrange an Introductory Call</a>
-    </div>
-    <p style="margin-top: 2rem; font-size: 0.85rem; color: rgba(255,255,255,0.75);">
-      This service provides access to information and guidance. Mortgage advice is provided only following a full personal assessment. Employer involvement is limited to signposting only.
-    </p>
-  </div>
-</section>
+{{ partial "risk-warning.html" . }}
 
 {{ end }}

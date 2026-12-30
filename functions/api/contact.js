@@ -110,7 +110,10 @@ export async function onRequestPost(context) {
     ['Email', email],
     ['Phone', clean(data.phone, 50)],
     ['Interested in', type],
-    ['Employer', clean(data.employer, 200)],
+    ['Employer who mentioned Bev', clean(data.employer, 200)],
+    ['Sent by', clean(data.referrer, 200)],
+    // Only the contact form asks. Other forms leave it out, which is not a yes.
+    ['Marketing emails', typeof data.marketing === 'boolean' ? (data.marketing ? 'YES, opted in' : 'NO') : 'NO (not asked on this form)'],
     ['Page topic', clean(data.topic, 60)],
     ['Current deal ends', dealEnd && labelFor(DEAL_END_LABELS, dealEnd)],
     ['Campaign', ['utm_source', 'utm_medium', 'utm_campaign'].map((k) => clean(data[k], 100)).filter(Boolean).join(' / ')]

@@ -9776,3 +9776,20 @@ main li p a:not(.btn),
 .btn[hidden] { display: none; }
 .testimonials-section { background: var(--cream); }
 main p a:not(.btn), .prose li a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* --- Contact --- */
+.contact-narrow { max-width: 42rem; }
+.contact-narrow > h2 { margin-bottom: var(--space-lg); }
+.contact-ways { list-style: none; margin: var(--space-lg) 0; }
+.contact-ways li { margin-bottom: var(--space-xs); font-size: 1.15rem; overflow-wrap: anywhere; }
+.contact-ways strong { display: inline-block; min-width: 4rem; }
+.contact-form .form-group { margin-bottom: var(--space-lg); }
+.contact-form textarea { font: inherit; padding: 0.75rem 1rem; resize: vertical; min-height: 7rem; width: 100%; border: 2px solid #8C7F74; border-radius: var(--radius-md); }
+.contact-form input:not([type="checkbox"]), .contact-form select { border-color: #8C7F74; }
+.contact-form .optional { font-weight: 400; color: var(--text-secondary); }
+.contact-form .contact-tick { display: flex; gap: var(--space-sm); align-items: flex-start; font-weight: 400; }
+.contact-tick input { width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; flex-shrink: 0; accent-color: var(--terracotta); }
+.contact-send { width: 100%; margin-top: var(--space-lg); }
+.contact-thanks { padding: var(--space-xl); background: var(--cream); border-left: 6px solid var(--garden-green); font-size: 1.2rem; color: var(--text-primary); }
+/* Honeypot: off-screen rather than display:none, which some bots detect. */
+.bms-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

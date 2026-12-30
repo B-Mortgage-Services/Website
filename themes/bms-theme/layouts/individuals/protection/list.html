@@ -1,348 +1,60 @@
-{{ define "head" }}
-<!-- Calendly widget -->
-<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-<script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-{{ end }}
-
 {{ define "main" }}
 
-<!-- Hero Section -->
-<section class="page-header page-header--ambient">
-  <div class="container">
-    <span class="page-header__eyebrow">Protection</span>
-    <h1>Your Mortgage is a Commitment.<br>Protection is the Guarantee.</h1>
-    <p class="page-header__subtitle">A mortgage is likely the biggest financial commitment of your life. We believe that an expert mortgage plan is incomplete without a strategy to keep your home safe &mdash; no matter what life throws at you.</p>
-    <div class="hero__actions" style="justify-content: center; margin-top: 2rem; flex-wrap: wrap;">
-      <a href="/wellness/" class="btn btn--primary btn--large">Check Your Protection Score</a>
-      <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/bev-shaw/mortgage-advice'});return false;" class="btn btn--secondary btn--large">Book a Protection Review</a>
+<section class="bhero">
+  <div class="container bhero__grid">
+    <div class="bhero__text">
+      <h1 class="bhero__title">The bit most people put off</h1>
+      <p class="bhero__lead">Nobody buys a house hoping to talk about being ill. I get it. But I’ve got a family too, and once you have a mortgage and people who rely on you, there are a few questions worth asking.</p>
+      <div class="bhero__actions">
+        <a href="/contact/?topic=protection" class="btn btn--primary btn--large">Have a chat with Bev</a>
+      </div>
+    </div>
+    <div class="bhero__picture">
+      {{ partial "bev-image.html" (dict "name" "Bev-family" "width" 1536 "height" 1024 "alt" "Illustration of Bev with her family, walking through a park in autumn") }}
     </div>
   </div>
 </section>
 
-<!-- Why Protection is Non-Negotiable -->
 <section class="section--white">
-  <div class="container">
-    <div class="wellness-grid">
-      <div class="wellness-content">
-        <h2>Why Protection is <span style="color: var(--terracotta);">Non-Negotiable</span></h2>
-        <p>Most people believe &ldquo;it won&rsquo;t happen to me.&rdquo; But the data tells a different story.</p>
-        <p>In the UK, the average financial runway is just <strong>19 days*</strong>. If your income stops today, how long until your home is at risk?</p>
-        <p>Without the right protection, a single life event &mdash; illness, injury, or worse &mdash; can turn a manageable mortgage into an impossible burden. Protection isn&rsquo;t a luxury. It&rsquo;s the foundation that keeps everything else standing.</p>
-        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 1rem;">*Source: Legal &amp; General, <em>Deadline to the Breadline</em>, 2022.</p>
-      </div>
-      <div class="wellness-mockup">
-        <div class="protection-stat-hero">
-          <div class="protection-stat-hero__number">19</div>
-          <div class="protection-stat-hero__label">days</div>
-          <div class="protection-stat-hero__context">Average UK financial runway</div>
-          <p class="protection-stat-hero__subtext">If your income stopped today, how long could you keep your home?</p>
-        </div>
-      </div>
-    </div>
+  <div class="container container--narrow prose">
+    <h2>Three honest questions</h2>
+
+    <h3>If you couldn’t work for six months, how would you pay the mortgage?</h3>
+    <p>Income protection can pay you a regular amount if illness or injury stops you working.</p>
+
+    <h3>If one of you was seriously ill, could the other take time off?</h3>
+    <p>Critical illness cover can pay a lump sum if you’re diagnosed with one of the conditions listed in the policy.</p>
+
+    <h3>If one of you died, could the family stay in the house?</h3>
+    <p>Life cover can pay a lump sum if you die during the policy, which your family could use towards the mortgage.</p>
+
+    {{ partial "friend-note.html" (dict "text" "Start with the question that made you wince. That’s usually the one to sort first.") }}
   </div>
 </section>
 
-<!-- The Three Pillars of Your Safety Net -->
-<section class="section--cream">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2>The Three Pillars of Your Safety Net</h2>
-      <p style="max-width: 700px; margin: 1rem auto 0; font-size: 1.1rem;">Each pillar protects a different aspect of your financial life. Together, they form a complete safety net around your mortgage.</p>
-    </div>
-
-    <div class="pillar-cards">
-      <!-- Life Insurance -->
-      <article class="pillar-card">
-        <h3 class="pillar-card__title">Life Insurance</h3>
-        <p class="pillar-card__goal">Securing Their Future</p>
-        <div class="pillar-card__details">
-          <div class="pillar-card__detail">
-            <strong>The Goal:</strong> To ensure your family stays in their home, mortgage-free, if you are no longer there.
-          </div>
-          <div class="pillar-card__detail">
-            <strong>What It Is:</strong> A lump sum payment that clears your mortgage debt.
-          </div>
-          <div class="pillar-card__detail">
-            <strong>Why You Need It:</strong> To remove the burden of monthly payments for those you leave behind, providing total housing security during the most difficult of times.
-          </div>
-        </div>
-      </article>
-
-      <!-- Critical Illness Cover -->
-      <article class="pillar-card">
-        <h3 class="pillar-card__title">Critical Illness Cover</h3>
-        <p class="pillar-card__goal">Your Recovery Fund</p>
-        <div class="pillar-card__details">
-          <div class="pillar-card__detail">
-            <strong>The Goal:</strong> To give you the financial space to focus on health, not bills.
-          </div>
-          <div class="pillar-card__detail">
-            <strong>What It Is:</strong> A tax-free lump sum paid upon the diagnosis of a specified serious illness (such as cancer, heart attack, or stroke).
-          </div>
-          <div class="pillar-card__detail">
-            <strong>Why You Need It:</strong> Recovery takes time. This cover can pay off the mortgage, fund private treatment, or adapt your home &mdash; ensuring a health crisis doesn&rsquo;t become a housing crisis.
-          </div>
-        </div>
-      </article>
-
-      <!-- Income Protection -->
-      <article class="pillar-card">
-        <h3 class="pillar-card__title">Income Protection</h3>
-        <p class="pillar-card__goal">Your Monthly Salary Substitute</p>
-        <div class="pillar-card__details">
-          <div class="pillar-card__detail">
-            <strong>The Goal:</strong> To keep the lights on and the mortgage paid if you can&rsquo;t work.
-          </div>
-          <div class="pillar-card__detail">
-            <strong>What It Is:</strong> A monthly payment that replaces a significant portion of your salary if you are unable to work due to illness or injury.
-          </div>
-          <div class="pillar-card__detail">
-            <strong>Why You Need It:</strong> Statutory Sick Pay (SSP) is just &pound;123.25 per week (from 5th April 2026). For a typical household with &pound;3,200 in essentials, that leaves a monthly &ldquo;void&rdquo; of &pound;2,665. Income Protection fills that gap.
-          </div>
-        </div>
-      </article>
-    </div>
+<section>
+  <div class="container container--narrow prose">
+    <h2>If you haven’t thought about this, you’re in good company</h2>
+    <p>The <a href="https://www.fca.org.uk/publications/market-studies/ms24-1-1-market-study-distribution-pure-protection-products-retail-customers-terms-reference" target="_blank" rel="noopener">Financial Conduct Authority found</a> that 58% of people have no protection cover, and 59% of those have never considered whether they need it.</p>
   </div>
 </section>
 
-<!-- Safety Net Graphic -->
-<section class="employer-insights-banner">
-  <div class="container container--narrow">
-    <div class="text-center">
-      <h2 style="color: var(--white);">Building Complete Resilience</h2>
-      <p style="max-width: 650px; margin: 1rem auto 2rem; font-size: 1.1rem; color: rgba(255,255,255,0.9);">Most people rely on state benefits and savings alone. A proper protection plan fills the gap entirely.</p>
-    </div>
-    <div class="safety-net">
-      <div class="safety-net__bar safety-net__bar--protection">
-        <span class="safety-net__label">Full Protection Plan</span>
-        <span class="safety-net__desc">Income protection, critical illness &amp; life cover</span>
-      </div>
-      <div class="safety-net__bar safety-net__bar--savings">
-        <span class="safety-net__label">Personal Savings</span>
-        <span class="safety-net__desc">Average: covers 19 days</span>
-      </div>
-      <div class="safety-net__bar safety-net__bar--ssp">
-        <span class="safety-net__label">State Benefits / SSP</span>
-        <span class="safety-net__desc">&pound;123.25 per week</span>
-      </div>
-      <div class="safety-net__result">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2.5" style="vertical-align: middle; margin-right: 0.5rem;">
-          <polyline points="20 6 9 17 4 12"/>
-        </svg>
-        <strong style="color: var(--terracotta);">Complete Resilience</strong> &mdash; your mortgage is protected no matter what happens.
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- The Shortfall Calculator -->
 <section class="section--white">
-  <div class="container container--narrow">
-    <div class="text-center mb-5">
-      <h2>The Reality Check: Your &ldquo;Void&rdquo; Calculator</h2>
-      <p style="max-width: 650px; margin: 1rem auto 0; font-size: 1.1rem;">We don&rsquo;t guess your needs &mdash; we calculate them. Adjust the slider to see what happens if your income stops.</p>
-    </div>
+  <div class="container container--narrow prose">
+    <h2>What we’ll do together</h2>
+    <ol class="steps">
+      <li><strong>Look at what you’ve already got.</strong> That includes savings, and sick pay or death in service through work.</li>
+      <li><strong>Work out what’s missing, if anything.</strong> Some people have a gap. Some are in better shape than they thought.</li>
+      <li><strong>Find something that fits your budget.</strong> If cover makes sense, I’ll explain what it does and what it doesn’t do.</li>
+    </ol>
 
-    <div class="shortfall-calc">
-      <div class="shortfall-calc__inputs">
-        <div class="shortfall-calc__input-group">
-          <label for="monthlyOutgoings" class="shortfall-calc__input-label">Your Monthly Essential Outgoings</label>
-          <div class="shortfall-calc__input-wrap">
-            <span class="shortfall-calc__input-prefix">&pound;</span>
-            <input type="text" id="monthlyOutgoings" class="shortfall-calc__input" value="2,500" inputmode="numeric" oninput="handleOutgoingsInput(this)">
-          </div>
-        </div>
+    <h2>Already covered through work?</h2>
+    <p>That’s a good start. It’s worth knowing how long sick pay lasts, how much would be paid, and what happens if you change jobs. Bring the details and we’ll go through them.</p>
 
-        <div class="shortfall-calc__slider-group">
-          <div class="shortfall-calc__slider-header">
-            <label for="recoveryPeriod" class="shortfall-calc__input-label">Time Off Work</label>
-            <span class="shortfall-calc__slider-value" id="recoveryValue">6 months</span>
-          </div>
-          <input type="range" id="recoveryPeriod" class="shortfall-calc__slider" min="1" max="24" value="6" step="1" oninput="handleRecoveryInput(this)">
-          <div class="shortfall-calc__slider-range">
-            <span>1 month</span>
-            <span>24 months</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="shortfall-calc__results">
-        <div class="shortfall-calc__row">
-          <span class="shortfall-calc__label">Your monthly essentials</span>
-          <span class="shortfall-calc__value" id="calcEssentials">&pound;2,500</span>
-        </div>
-        <div class="shortfall-calc__row">
-          <span class="shortfall-calc__label">SSP income (per month)</span>
-          <span class="shortfall-calc__value" style="color: var(--text-secondary);">&pound;534</span>
-        </div>
-        <div class="shortfall-calc__divider"></div>
-        <div class="shortfall-calc__row shortfall-calc__row--highlight">
-          <span class="shortfall-calc__label">Monthly void</span>
-          <span class="shortfall-calc__value shortfall-calc__void-amount" id="calcVoid">&pound;1,966</span>
-        </div>
-
-        <div class="shortfall-calc__bar">
-          <div class="shortfall-calc__bar-essentials" id="barEssentials">
-            <div class="shortfall-calc__bar-ssp" id="barSSP"></div>
-          </div>
-          <div class="shortfall-calc__bar-labels">
-            <span style="color: var(--text-secondary); font-size: 0.8rem;">SSP covers <span id="barPercent">21</span>%</span>
-            <span style="color: #EF4444; font-size: 0.8rem; font-weight: 600;">Void: <span id="barVoidPercent">79</span>%</span>
-          </div>
-        </div>
-
-        <div class="shortfall-calc__total">
-          <span class="shortfall-calc__total-label" id="calcTotalLabel">6-month total risk</span>
-          <span class="shortfall-calc__total-value" id="calcTotal">&pound;11,796</span>
-        </div>
-      </div>
-
-      <div class="text-center" style="margin-top: 2rem;">
-        <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/bev-shaw/mortgage-advice'});return false;" class="btn btn--primary btn--large">Secure Your Income Now</a>
-      </div>
-    </div>
+    <p><em>Cover depends on your circumstances and the insurer’s decision. Every policy has limits, conditions and exclusions, and I’ll go through them with you before you decide.</em></p>
   </div>
 </section>
 
-<!-- Workplace Benefits Warning -->
-<section class="section--cream">
-  <div class="container container--narrow">
-    <div class="workplace-warning">
-      <div class="workplace-warning__header">
-        <div class="workplace-warning__icon">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
-            <line x1="12" y1="9" x2="12" y2="13"/>
-            <line x1="12" y1="17" x2="12.01" y2="17"/>
-          </svg>
-        </div>
-        <h2 class="workplace-warning__title">Is Your Safety Net Tied to Your Desk?</h2>
-      </div>
-
-      <p class="workplace-warning__intro">Relying solely on your workplace benefits (Death in Service or Group Income Protection) is a high-risk strategy. Here is the reality most employees miss:</p>
-
-      <div class="workplace-warning__risks">
-        <div class="workplace-warning__risk">
-          <h4>The Portability Problem</h4>
-          <p>Your cover exists only as long as your contract does. If you leave your job, lose your job, or the company changes providers, your protection vanishes instantly.</p>
-        </div>
-        <div class="workplace-warning__risk">
-          <h4>The Health Window</h4>
-          <p>Insurance is cheapest and easiest to get when you are healthy. If your health declines while you&rsquo;re relying on work benefits, you may find it impossible &mdash; or incredibly expensive &mdash; to secure a private policy later.</p>
-        </div>
-        <div class="workplace-warning__risk">
-          <h4>The Termination Catch-22</h4>
-          <p>If you&rsquo;re off work on long-term sick leave, an employer may eventually have to terminate your employment. In many cases, your benefits stop the moment your contract ends &mdash; leaving you with no income and no insurance exactly when you are most vulnerable.</p>
-        </div>
-        <div class="workplace-warning__risk">
-          <h4>The &ldquo;Standard&rdquo; Limit</h4>
-          <p>Workplace schemes are &ldquo;one size fits all.&rdquo; They rarely account for your specific mortgage, your family&rsquo;s unique needs, or your complex income structures.</p>
-        </div>
-      </div>
-
-      <div class="workplace-warning__sidebar">
-        <h4>A Note for Visa Holders &amp; Directors</h4>
-        <p>Workplace benefits are even more fragile for those on Visas or with Limited Companies. If your residency status or company structure changes, you could find yourself completely uninsured overnight. Private, portable cover is your only true guarantee of staying in your home.</p>
-      </div>
-
-      <div class="text-center" style="margin-top: 2rem;">
-        <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/bev-shaw/mortgage-advice'});return false;" class="btn btn--primary btn--large">Audit My Workplace Benefits</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Final CTA -->
-<section class="cta-banner" id="contact">
-  <div class="container">
-    <h2>Are You Truly Resilient?</h2>
-    <p>Don&rsquo;t wait for a life event to find out where your safety net has holes. Our Wellness Assessment provides a Protection Readiness Score out of 100, highlighting exactly where you are covered &mdash; and where you aren&rsquo;t.</p>
-    <div class="d-flex justify-center gap-2" style="flex-wrap: wrap;">
-      <a href="/wellness/" class="btn btn--white btn--large">Check Your Protection Score</a>
-      <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/bev-shaw/mortgage-advice'});return false;" class="btn btn--secondary btn--large" style="border-color: white; color: white;">Book a Protection Review</a>
-    </div>
-  </div>
-</section>
-
-<script>
-(function() {
-  var SSP_MONTHLY = 534; // £123.25 × 4.33 weeks
-  var _protectionStarted = false;
-  var _protectionTrackTimeout = null;
-
-  function formatCurrency(val) {
-    return '£' + val.toLocaleString('en-GB');
-  }
-
-  function parseInput(str) {
-    return parseInt(str.replace(/[^0-9]/g, ''), 10) || 0;
-  }
-
-  function getMonths() {
-    return parseInt(document.getElementById('recoveryPeriod').value, 10) || 6;
-  }
-
-  function getOutgoings() {
-    return parseInput(document.getElementById('monthlyOutgoings').value) || 2500;
-  }
-
-  function updateResults() {
-    var outgoings = getOutgoings();
-    var months = getMonths();
-    if (outgoings < 1) return;
-
-    var voidAmount = Math.max(0, outgoings - SSP_MONTHLY);
-    var totalRisk = voidAmount * months;
-    var sspPercent = Math.min(100, Math.round((SSP_MONTHLY / outgoings) * 100));
-    var voidPercent = 100 - sspPercent;
-
-    document.getElementById('calcEssentials').textContent = formatCurrency(outgoings);
-    document.getElementById('calcVoid').textContent = formatCurrency(voidAmount);
-    document.getElementById('calcTotal').textContent = formatCurrency(totalRisk);
-    document.getElementById('calcTotalLabel').textContent = months + '-month total risk';
-    document.getElementById('barSSP').style.width = sspPercent + '%';
-    document.getElementById('barPercent').textContent = sspPercent;
-    document.getElementById('barVoidPercent').textContent = voidPercent;
-    document.getElementById('recoveryValue').textContent = months + (months === 1 ? ' month' : ' months');
-
-    // Visitor tracking (debounced)
-    if (typeof BMSTracker !== 'undefined') {
-      if (!_protectionStarted) {
-        try { BMSTracker.trackToolStart('protection_shortfall'); } catch(e) {}
-        _protectionStarted = true;
-      }
-      clearTimeout(_protectionTrackTimeout);
-      _protectionTrackTimeout = setTimeout(function() {
-        try {
-          var summary = 'Monthly shortfall: ' + formatCurrency(voidAmount) + ', ' + months + '-month risk: ' + formatCurrency(totalRisk);
-          BMSTracker.trackToolComplete('protection_shortfall', {
-            monthlyOutgoings: outgoings,
-            monthlyVoid: voidAmount,
-            totalRisk: totalRisk,
-            months: months
-          }, summary);
-        } catch(e) {}
-      }, 2000);
-    }
-  }
-
-  window.handleOutgoingsInput = function(el) {
-    var raw = parseInput(el.value);
-    if (raw > 0) {
-      var cursorPos = el.selectionStart;
-      var oldLen = el.value.length;
-      el.value = raw.toLocaleString('en-GB');
-      var newLen = el.value.length;
-      var newPos = cursorPos + (newLen - oldLen);
-      el.setSelectionRange(newPos, newPos);
-      updateResults();
-    }
-  };
-
-  window.handleRecoveryInput = function() {
-    updateResults();
-  };
-})();
-</script>
+{{ partial "closing-block.html" (dict "url" "/contact/?topic=protection") }}
 
 {{ end }}

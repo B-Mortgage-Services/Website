@@ -1,0 +1,23 @@
+{{/*
+  The page employers share with their people. Used by /welcome/ and by any
+  named version. Takes the page. employerName in front matter is optional.
+*/}}
+<section class="bhero">
+  <div class="container bhero__grid bhero__grid--portrait">
+    <div class="bhero__text prose">
+      <h1 class="bhero__title">Hello. {{ .Params.employerName | default "Your employer" }} thought I might be useful.</h1>
+      <p class="bhero__lead">I’m Bev, a mortgage and protection adviser. If you’re buying, moving, coming to the end of a deal or just wondering where you stand, have a chat with me.</p>
+      <p><strong>It’s private.</strong> Your employer won’t know you’ve been in touch, or anything you tell me.</p>
+      <p><strong>The first chat is free.</strong> There’s no fee for advice on the home you live in. I receive a commission from the lender when your mortgage completes. For buy-to-let there’s a £295 fee as well, and I’ll confirm it in writing before you commit.</p>
+      <p><strong>There’s no pressure.</strong> If you’re fine as you are, I’ll say so.</p>
+      <div class="bhero__actions">
+        <a href="{{ site.Params.calendlyChat }}" target="_blank" rel="noopener" data-calendly class="btn btn--primary btn--large">Have a chat with Bev</a>
+        <a href="/about/" class="btn btn--secondary btn--large">A bit more about me</a>
+      </div>
+    </div>
+    <div class="bhero__picture">
+      {{ partial "bev-image.html" (dict "name" "bev-phone-call" "width" 1024 "height" 1536 "alt" "Illustration of Bev on the phone, making notes") }}
+    </div>
+  </div>
+</section>
+{{ partial "risk-warning.html" . }}
