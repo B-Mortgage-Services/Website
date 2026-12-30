@@ -1,25 +1,27 @@
+<a href="#main-content" class="skip-link">Skip to the main content</a>
 <header class="header" id="header">
   <div class="container">
     <div class="header__inner">
-      <a href="{{ .Site.BaseURL }}" class="header__logo" aria-label="B Mortgage Services Home">
-        <img src="{{ "images/BMS_logo.jpg" | relURL }}" alt="B Mortgage Services" width="180" height="45">
+      <a href="/" class="header__logo" aria-label="B Mortgage Services with Bev House, home">
+        <img src="{{ "images/BMS_logo.jpg" | relURL }}" alt="" width="142" height="45">
+        <span class="header__with">with Bev House</span>
       </a>
-      
+
       <nav class="nav" aria-label="Main navigation">
-        <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-list">
+        <button type="button" class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-list">
           <span></span>
           <span></span>
           <span></span>
           <span class="visually-hidden">Menu</span>
         </button>
-        
+
         <ul class="nav__list" id="nav-list">
           {{ range .Site.Menus.main }}
             {{ if .HasChildren }}
             <li class="nav__item nav__item--dropdown">
               <button type="button" class="nav__link nav__link--dropdown" aria-expanded="false">
                 {{ .Name }}
-                <svg class="nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                <svg class="nav__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
               </button>
               <ul class="nav__dropdown">
                 {{ range .Children }}
@@ -36,14 +38,21 @@
             {{ end }}
           {{ end }}
         </ul>
-        
-        <a href="/contact/" class="btn btn--primary btn--small">
-          Contact Us
-          <svg class="btn__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:{{ replace .Site.Params.phone " " "" }}" class="header__call" aria-label="Call Bev on {{ .Site.Params.phone }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
           </svg>
         </a>
-      </nav>
+        <div class="header__chat">
+          <a href="/contact/" class="btn btn--primary btn--small">Have a chat with Bev</a>
+          {{ with .Site.Params.googleReviewUrl }}
+          <a href="{{ . }}" class="header__reviews" target="_blank" rel="noopener">Read Bev’s Google reviews</a>
+          {{ end }}
+        </div>
+      </div>
     </div>
   </div>
 </header>

@@ -1,0 +1,18 @@
+{{/*
+  Short letter from Bev. The sign-off is a handwriting-style font, not an
+  imitation of a real signature.
+
+  Params:
+    paragraphs (slice of strings, required)
+    linkText, linkUrl (strings, optional)
+*/}}
+<section class="bev-note section--white">
+  <div class="container">
+    <div class="bev-note__letter">
+      {{ range .paragraphs }}<p>{{ . | safeHTML }}</p>
+      {{ end }}
+      <p class="bev-note__sign">Bev</p>
+      {{ with .linkUrl }}<p class="bev-note__link"><a href="{{ . }}">{{ $.linkText }}</a></p>{{ end }}
+    </div>
+  </div>
+</section>

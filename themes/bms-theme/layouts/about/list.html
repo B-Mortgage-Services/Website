@@ -1,0 +1,11 @@
+{{/* First part only, so the menu link works. Phase 2 builds the full page. */}}
+{{ define "main" }}
+<header class="page-header">
+  <div class="container">
+    <h1>A bit about me</h1>
+    <p class="page-header__subtitle">I’m Bev. I’m a mortgage and protection adviser, a homeowner, and a mum with a young family.</p>
+  </div>
+</header>
+{{ partial "reviews.html" (dict) }}
+{{ partial "closing-block.html" . }}
+{{ end }}

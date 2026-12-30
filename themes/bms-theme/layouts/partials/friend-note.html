@@ -1,0 +1,12 @@
+{{/*
+  "What I'd tell a friend" note. A short aside in Bev's voice.
+
+  Params:
+    text  (string, required) may contain HTML
+
+  Usage: {{ partial "friend-note.html" (dict "text" "Get your paperwork together…") }}
+*/}}
+<aside class="friend-note">
+  <p class="friend-note__heading">What I’d tell a friend</p>
+  <p class="friend-note__text">{{ .text | safeHTML }}</p>
+</aside>

@@ -8,11 +8,6 @@
 
 <!-- Hero Section -->
 <section class="page-header page-header--ambient">
-  <div class="ambient-glow ambient-glow--wellness">
-    <div class="ambient-glow__blob ambient-glow__blob--1"></div>
-    <div class="ambient-glow__blob ambient-glow__blob--2"></div>
-    <div class="ambient-glow__blob ambient-glow__blob--3"></div>
-  </div>
   <div class="container">
     <span class="page-header__eyebrow">Financial Planning Tool</span>
     <h1>Affordability &amp; Moving Cost Calculator</h1>
@@ -342,18 +337,13 @@
         </div>
 
         <div class="form-group">
-          <label for="quoteEmployerId" class="form-label">Workplace Partner <span style="font-weight: normal; color: var(--text-secondary);">(optional)</span></label>
-          <select id="quoteEmployerId" class="form-select">
-            <option value="">— Select your employer —</option>
-          </select>
-        </div>
-
-        <div class="form-group">
           <label class="form-checkbox">
             <input type="checkbox" id="quoteIncludeResults" checked>
             <span>Include my calculator results with this request</span>
           </label>
         </div>
+
+        <div data-bms-captcha style="margin-bottom: 1rem;"></div>
 
         <button type="submit" class="btn btn--primary btn--large btn--full">
           Send My Request
@@ -871,8 +861,8 @@ function printCalculatorResults() {
       <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; padding: 40px; max-width: 800px; margin: 0 auto; color: #2D2D2D; }
-        .print-header { text-align: center; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 3px solid #F05B28; }
-        .print-header h2 { color: #F05B28; margin: 0 0 4px; font-size: 1.75rem; }
+        .print-header { text-align: center; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 3px solid #C2410C; }
+        .print-header h2 { color: #C2410C; margin: 0 0 4px; font-size: 1.75rem; }
         .print-header p { color: #666; font-size: 1rem; }
         .print-section { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid #ddd; }
         .print-section h3 { color: #2D2D2D; margin-bottom: 16px; font-size: 1.25rem; }
@@ -882,25 +872,25 @@ function printCalculatorResults() {
         .summary-row strong { color: #2D2D2D; }
         .print-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
         .result-box { background: #f8f8f8; padding: 16px; border-radius: 8px; text-align: center; border-top: 3px solid #ddd; }
-        .result-box--highlight { background: #FEF6F0; border-top-color: #F05B28; }
+        .result-box--highlight { background: #FEF6F0; border-top-color: #C2410C; }
         .result-label { font-size: 0.85rem; color: #666; margin-bottom: 8px; }
         .result-amount { font-size: 1.5rem; font-weight: 700; color: #2D2D2D; margin-bottom: 8px; }
-        .result-box--highlight .result-amount { color: #F05B28; }
+        .result-box--highlight .result-amount { color: #C2410C; }
         .result-repayment { font-size: 0.8rem; color: #666; }
         .repayment-label { display: block; margin-bottom: 2px; }
         .print-mortgage-summary { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
-        .mortgage-box { background: #FEF6F0; padding: 16px; border-radius: 8px; text-align: center; border-left: 4px solid #F05B28; }
+        .mortgage-box { background: #FEF6F0; padding: 16px; border-radius: 8px; text-align: center; border-left: 4px solid #C2410C; }
         .mortgage-label { font-size: 0.85rem; color: #666; margin-bottom: 8px; }
-        .mortgage-value { font-size: 1.5rem; font-weight: 700; color: #F05B28; }
+        .mortgage-value { font-size: 1.5rem; font-weight: 700; color: #C2410C; }
         .mortgage-ltv { font-size: 0.8rem; color: #666; margin-top: 8px; }
-        .mortgage-ltv strong { color: #F05B28; }
+        .mortgage-ltv strong { color: #C2410C; }
         .print-costs h4 { margin-bottom: 12px; font-size: 1rem; }
         .cost-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
         .cost-row--total { border-bottom: none; border-top: 2px solid #2D2D2D; margin-top: 8px; padding-top: 12px; font-weight: 700; }
-        .cost-row--total span:last-child { color: #F05B28; font-size: 1.1rem; }
+        .cost-row--total span:last-child { color: #C2410C; font-size: 1.1rem; }
         .print-footer { margin-top: 32px; padding-top: 20px; border-top: 1px solid #ddd; text-align: center; }
         .print-footer p { font-size: 0.8rem; color: #666; margin-bottom: 8px; }
-        .print-footer .warning { font-weight: 700; color: #2D2D2D; font-size: 0.85rem; margin-top: 12px; padding: 12px; background: #FEF6F0; border: 1px solid #F05B28; border-radius: 4px; }
+        .print-footer .warning { font-weight: 700; color: #2D2D2D; font-size: 0.85rem; margin-top: 12px; padding: 12px; background: #FEF6F0; border: 1px solid #C2410C; border-radius: 4px; }
         @media print {
           body { padding: 20px; }
           .print-section { page-break-inside: avoid; }
@@ -1014,16 +1004,12 @@ function submitQuoteForm(event) {
   }
 
   // Build payload matching contact form structure
-  var employerId = document.getElementById('quoteEmployerId').value;
   var payload = {
     name: name,
     email: email,
     phone: phone || null,
     enquiry_type: 'affordability_quote',
-    employer_id: employerId || null,
     message: message || null,
-    visitor_id: null,
-    session_id: null,
     utm_source: null,
     utm_medium: null,
     utm_campaign: null
@@ -1032,21 +1018,23 @@ function submitQuoteForm(event) {
   // Attach tracking data
   if (typeof BMSTracker !== 'undefined') {
     try {
-      var vid = BMSTracker.getVisitorId();
-      var sid = BMSTracker.getSessionId();
       var utms = BMSTracker.getUTMs();
-      if (vid) payload.visitor_id = vid;
-      if (sid) payload.session_id = sid;
       if (utms.utm_source) payload.utm_source = utms.utm_source;
       if (utms.utm_medium) payload.utm_medium = utms.utm_medium;
       if (utms.utm_campaign) payload.utm_campaign = utms.utm_campaign;
     } catch(e) {}
   }
 
-  fetch('/api/contact', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload)
+  var quoteForm = document.getElementById('quoteEmailForm');
+
+  BMSCaptcha.getToken(quoteForm)
+  .then(function(token) {
+    payload.turnstile_token = token;
+    return fetch('/api/contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
   })
   .then(function(res) { return res.json(); })
   .then(function(data) {
@@ -1065,6 +1053,7 @@ function submitQuoteForm(event) {
   .catch(function(err) {
     btn.disabled = false;
     btn.innerHTML = originalHTML;
+    BMSCaptcha.reset(quoteForm);
     alert('Sorry, there was a problem sending your request. Please try calling us on 01452 925209.');
   });
 }
@@ -1085,22 +1074,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Trigger initial check in case a value is already selected
   handleMortgagePurposeChange();
-
-  // Load workplace partners for quote modal
-  fetch('/api/employers')
-    .then(function(res) { return res.json(); })
-    .then(function(data) {
-      if (data.success && data.employers) {
-        var select = document.getElementById('quoteEmployerId');
-        data.employers.forEach(function(emp) {
-          var opt = document.createElement('option');
-          opt.value = emp.id;
-          opt.textContent = emp.company_name;
-          select.appendChild(opt);
-        });
-      }
-    })
-    .catch(function() {});
 });
 </script>
 {{ end }}

@@ -46,10 +46,8 @@
           </div>
 
           <div class="form-group">
-            <label for="employer-id">Workplace Partner <span style="font-weight: normal; color: var(--text-secondary);">(optional)</span></label>
-            <select id="employer-id" name="employer-id">
-              <option value="">— Select your employer —</option>
-            </select>
+            <label for="employer">Did your employer mention me? Which one? <span style="font-weight: normal; color: var(--text-secondary);">(optional)</span></label>
+            <input type="text" id="employer" name="employer" maxlength="200" autocomplete="organization">
           </div>
 
           <div class="form-group">
@@ -74,20 +72,19 @@
             <input type="text" name="website" id="bms-website" tabindex="-1" autocomplete="off">
           </div>
 
-          <!-- Tracking fields (populated by bms-tracker.js) -->
-          <input type="hidden" name="visitor_id" id="bms-visitor-id">
-          <input type="hidden" name="session_id" id="bms-session-id">
+          <!-- Campaign fields (populated from bms-tracker.js) -->
           <input type="hidden" name="utm_source" id="bms-utm-source">
           <input type="hidden" name="utm_medium" id="bms-utm-medium">
           <input type="hidden" name="utm_campaign" id="bms-utm-campaign">
 
           <!-- Journey context from ?topic= and ?deal_end= on the mortgage pages.
-               Also written into the message so it reaches the adviser without
-               needing new contact_enquiries columns. -->
+               Sent with the enquiry email. -->
           <input type="hidden" name="topic" id="bms-topic">
           <input type="hidden" name="deal_end" id="bms-deal-end">
 
-          <div id="contact-form-error" style="display: none; color: #c53030; background: #fff5f5; padding: 0.75rem 1rem; border-radius: var(--radius-md); margin-top: 1rem; font-size: 0.9rem;"></div>
+          <div id="contact-form-error" role="alert" style="display: none; color: #c53030; background: #fff5f5; padding: 0.75rem 1rem; border-radius: var(--radius-md); margin-top: 1rem; font-size: 0.9rem;"></div>
+
+          <div data-bms-captcha style="margin-top: 1rem;"></div>
 
           <button type="submit" class="btn btn--primary btn--large" style="width: 100%; margin-top: 1rem;">
             Send Message
@@ -106,7 +103,7 @@
           <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">Contact Details</h3>
           
           <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-orange)" stroke-width="2" style="flex-shrink: 0; margin-top: 2px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" style="flex-shrink: 0; margin-top: 2px;">
               <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
             </svg>
             <div>
@@ -116,7 +113,7 @@
           </div>
 
           <div style="display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1rem;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-orange)" stroke-width="2" style="flex-shrink: 0; margin-top: 2px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" style="flex-shrink: 0; margin-top: 2px;">
               <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
               <polyline points="22,6 12,13 2,6"/>
             </svg>
@@ -127,7 +124,7 @@
           </div>
 
           <div style="display: flex; align-items: flex-start; gap: 1rem;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-orange)" stroke-width="2" style="flex-shrink: 0; margin-top: 2px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" style="flex-shrink: 0; margin-top: 2px;">
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
               <circle cx="12" cy="10" r="3"/>
             </svg>
@@ -261,31 +258,11 @@
 
     // Populate hidden tracking fields
     if (typeof BMSTracker !== 'undefined') {
-      var vid = BMSTracker.getVisitorId();
-      var sid = BMSTracker.getSessionId();
       var utms = BMSTracker.getUTMs();
-      if (vid) document.getElementById('bms-visitor-id').value = vid;
-      if (sid) document.getElementById('bms-session-id').value = sid;
       if (utms.utm_source) document.getElementById('bms-utm-source').value = utms.utm_source;
       if (utms.utm_medium) document.getElementById('bms-utm-medium').value = utms.utm_medium;
       if (utms.utm_campaign) document.getElementById('bms-utm-campaign').value = utms.utm_campaign;
     }
-
-    // Load workplace partners
-    fetch('/api/employers')
-      .then(function(res) { return res.json(); })
-      .then(function(data) {
-        if (data.success && data.employers) {
-          var select = document.getElementById('employer-id');
-          data.employers.forEach(function(emp) {
-            var opt = document.createElement('option');
-            opt.value = emp.id;
-            opt.textContent = emp.company_name;
-            select.appendChild(opt);
-          });
-        }
-      })
-      .catch(function() {});
 
     // Form submission handler
     var form = document.getElementById('contact-form');
@@ -311,10 +288,8 @@
         email: document.getElementById('email').value,
         phone: document.getElementById('phone').value || null,
         enquiry_type: document.getElementById('enquiry-type').value || null,
-        employer_id: document.getElementById('employer-id').value || null,
+        employer: document.getElementById('employer').value || null,
         message: document.getElementById('message').value || null,
-        visitor_id: document.getElementById('bms-visitor-id').value || null,
-        session_id: document.getElementById('bms-session-id').value || null,
         utm_source: document.getElementById('bms-utm-source').value || null,
         utm_medium: document.getElementById('bms-utm-medium').value || null,
         utm_campaign: document.getElementById('bms-utm-campaign').value || null,
@@ -324,16 +299,20 @@
         elapsed_ms: Date.now() - formReadyAt
       };
 
-      fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
+      BMSCaptcha.getToken(form)
+      .then(function(token) {
+        payload.turnstile_token = token;
+        return fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
       })
       .then(function(res) { return res.json(); })
       .then(function(data) {
         if (data.success) {
           form.innerHTML = '<div style="text-align: center; padding: 2rem 0;">' +
-            '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--brand-orange)" stroke-width="2" style="margin-bottom: 1rem;">' +
+            '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--terracotta)" stroke-width="2" style="margin-bottom: 1rem;">' +
             '<path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>' +
             '<polyline points="22 4 12 14.01 9 11.01"/>' +
             '</svg>' +
@@ -350,7 +329,8 @@
       .catch(function(err) {
         btn.disabled = false;
         btn.innerHTML = originalHTML;
-        errorBox.textContent = 'Sorry, there was a problem sending your message. Please try calling us on 01452 925209.';
+        BMSCaptcha.reset(form);
+        errorBox.textContent = 'Sorry, there was a problem sending your message. Please try again, or call 01452 925209.';
         errorBox.style.display = 'block';
       });
     });

@@ -8,11 +8,6 @@
 
 <!-- Hero Section -->
 <section class="page-header page-header--ambient">
-  <div class="ambient-glow ambient-glow--wellness">
-    <div class="ambient-glow__blob ambient-glow__blob--1"></div>
-    <div class="ambient-glow__blob ambient-glow__blob--2"></div>
-    <div class="ambient-glow__blob ambient-glow__blob--3"></div>
-  </div>
   <div class="container">
     <span class="page-header__eyebrow">Financial Planning Tool</span>
     <h1>Mortgage Overpayment Calculator</h1>
@@ -44,7 +39,7 @@
         <div class="form-group">
           <div class="term-slider__header">
             <label for="opTermSlider" class="term-slider__label">Remaining Term</label>
-            <span class="term-slider__value"><input type="number" id="opTermInput" class="overpayment-calc__inline-input" value="25" min="1" max="40" oninput="syncTermFromInput(); recalculate()"> years</span>
+            <span class="term-slider__value"><input type="number" id="opTermInput" aria-label="Mortgage term in years" class="overpayment-calc__inline-input" value="25" min="1" max="40" oninput="syncTermFromInput(); recalculate()"> years</span>
           </div>
           <input type="range" id="opTermSlider" class="term-slider__input" min="1" max="40" value="25" oninput="syncTermFromSlider(); recalculate()">
           <div class="term-slider__range"><span>1 year</span><span>40 years</span></div>
@@ -54,7 +49,7 @@
         <div class="form-group">
           <div class="term-slider__header">
             <label for="opRateSlider" class="term-slider__label">Interest Rate</label>
-            <span class="term-slider__value"><input type="number" id="opRateInput" class="overpayment-calc__inline-input overpayment-calc__inline-input--rate" value="4.50" min="0.50" max="10.00" step="0.01" oninput="syncRateFromInput(); recalculate()">%</span>
+            <span class="term-slider__value"><input type="number" id="opRateInput" aria-label="Interest rate, per cent" class="overpayment-calc__inline-input overpayment-calc__inline-input--rate" value="4.50" min="0.50" max="10.00" step="0.01" oninput="syncRateFromInput(); recalculate()">%</span>
           </div>
           <input type="range" id="opRateSlider" class="term-slider__input" min="50" max="1000" value="450" oninput="syncRateFromSlider(); recalculate()">
           <div class="term-slider__range"><span>0.50%</span><span>10.00%</span></div>
@@ -752,8 +747,8 @@
             {
               label: 'With Overpayments',
               data: opData,
-              borderColor: '#F05B28',
-              backgroundColor: 'rgba(240,91,40,0.1)',
+              borderColor: '#C2410C',
+              backgroundColor: 'rgba(194, 65, 12,0.1)',
               borderWidth: isMobile ? 2 : 3,
               pointRadius: 0,
               pointHoverRadius: isMobile ? 3 : 5,
@@ -1229,15 +1224,15 @@
     var printContent = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Overpayment Report - B Mortgage Services</title>'
       + '<style>'
       + 'body{font-family:"Segoe UI",Arial,sans-serif;max-width:700px;margin:0 auto;padding:20px;color:#2D2D2D;font-size:14px;}'
-      + 'h1{font-size:22px;color:#F05B28;margin-bottom:4px;}'
-      + 'h2{font-size:16px;margin-top:24px;padding-bottom:6px;border-bottom:2px solid #F05B28;}'
+      + 'h1{font-size:22px;color:#C2410C;margin-bottom:4px;}'
+      + 'h2{font-size:16px;margin-top:24px;padding-bottom:6px;border-bottom:2px solid #C2410C;}'
       + '.subtitle{color:#666;font-size:13px;margin-bottom:20px;}'
       + '.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:16px 0;}'
       + '.box{background:#f8f8f8;border-radius:8px;padding:14px;}'
-      + '.box--highlight{background:#FEF6F0;border:2px solid #F05B28;}'
+      + '.box--highlight{background:#FEF6F0;border:2px solid #C2410C;}'
       + '.box-label{font-size:11px;text-transform:uppercase;letter-spacing:0.04em;color:#666;margin-bottom:6px;}'
       + '.box-value{font-size:18px;font-weight:700;}'
-      + '.box--highlight .box-value{color:#F05B28;}'
+      + '.box--highlight .box-value{color:#C2410C;}'
       + '.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #eee;font-size:13px;}'
       + '.row:last-child{border:none;}'
       + 'ul{padding-left:20px;}'

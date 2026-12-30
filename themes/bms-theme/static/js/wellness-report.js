@@ -12,7 +12,7 @@
   'use strict';
 
   // ── Brand Constants ──────────────────────────────────────────────────────
-  var ORANGE = '#F05B28';
+  var ORANGE = '#C2410C';
   var CHARCOAL = '#2D2D2D';
   var SLATE = '#64748B';
   var LIGHT_GREY = '#E5E7EB';
@@ -252,7 +252,7 @@
 
     return '<svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg" class="report-radar">' +
       gridLines + axisLines +
-      '<polygon points="' + dataPoints.join(' ') + '" fill="rgba(240,91,40,0.15)" stroke="' + ORANGE + '" stroke-width="2" />' +
+      '<polygon points="' + dataPoints.join(' ') + '" fill="rgba(194, 65, 12,0.15)" stroke="' + ORANGE + '" stroke-width="2" />' +
       labelMkp + '</svg>';
   }
 

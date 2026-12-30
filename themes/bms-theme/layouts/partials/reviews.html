@@ -7,12 +7,13 @@
   sample reviews to the data file; real reviews only, with permission.
 
   Params:
-    heading     (string, required) section heading
+    heading     (string, optional) section heading, defaults to
+                                   "What people say about Bev"
     max         (int, default 3)   how many to show
     preferTags  (slice, optional)  tags to prioritise, e.g. "first-time-buyer"
 
   Usage:
-    {{ partial "reviews.html" (dict "heading" "Don't just take our word for it"
+    {{ partial "reviews.html" (dict "heading" "What people say about Bev"
                                     "preferTags" (slice "remortgage")) }}
 */}}
 
@@ -45,13 +46,13 @@
 {{ if gt (len $ordered) 0 }}
 {{ if not $bare }}<section class="reviews section">
   <div class="container">
-    <h2 class="reviews__heading">{{ .heading }}</h2>
+    <h2 class="reviews__heading">{{ default "What people say about Bev" .heading }}</h2>
 {{ end }}
     <div class="reviews__grid">
       {{ range $ordered }}
       <figure class="review-card">
         {{ with .rating }}
-        <div class="review-card__rating" aria-label="{{ . }} out of 5">
+        <div class="review-card__rating" role="img" aria-label="{{ . }} out of 5">
           {{ range seq . }}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
           {{ end }}
@@ -73,7 +74,7 @@
 
     {{ with site.Params.googleReviewUrl }}
     <p class="reviews__link">
-      <a href="{{ . }}" target="_blank" rel="noopener">Read our Google reviews
+      <a href="{{ . }}" target="_blank" rel="noopener">Read Bev’s Google reviews
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
       </a>
     </p>

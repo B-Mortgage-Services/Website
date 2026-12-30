@@ -284,13 +284,12 @@
 
         <div class="ftb-summary" id="ftbSummary"></div>
 
-        {{/* One set of details, two things that can happen next. Both record
-             the figures against the visitor in the CRM; "arrange a call" then
-             opens Calendly with the name and email already filled in.
+        {{/* One set of details, two things that can happen next. Both email
+             the figures to Bev; "arrange a call" then opens Calendly with the
+             name and email already filled in.
 
-             Calendly needs a name and email to book anyway, and the CRM's
-             contact_enquiries table requires both at database level, so asking
-             here costs the visitor no extra typing — it saves them some. */}}
+             Calendly needs a name and email to book anyway, so asking here
+             costs the visitor no extra typing — it saves them some. */}}
         <div class="ftb-capture" id="ftbCapture">
           <h3 class="ftb-capture__title">What would you like to do next?</h3>
           <p class="ftb-capture__intro">
@@ -317,7 +316,9 @@
               <input type="text" id="ftbCaptureWebsite" name="website" tabindex="-1" autocomplete="off">
             </div>
 
-            <div class="ftb-capture__error" id="ftbCaptureError" hidden></div>
+            <div data-bms-captcha></div>
+
+            <div class="ftb-capture__error" id="ftbCaptureError" role="alert" hidden></div>
 
             <div class="ftb-capture__actions">
               {{/* type=submit so Enter in a field does the most common thing. */}}
@@ -339,7 +340,7 @@
 
             <p class="ftb-capture__privacy">
               We use your details to respond to this enquiry. See our
-              <a href="/privacy-policy/">privacy policy</a>.
+              <a href="/images/privacy-policy.pdf" target="_blank">privacy policy</a>.
             </p>
           </form>
         </div>
@@ -836,7 +837,7 @@
     });
   }
 
-  // ------------------------------------------------- saving the results to CRM
+  // ------------------------------------------------- emailing the results to Bev
 
   /** The figures, written out for an adviser to read in the enquiry. */
   function resultsAsText() {
@@ -869,8 +870,8 @@
   }
 
   /**
-   * Both summary buttons come through here. The figures are saved against the
-   * visitor either way; state.action decides what happens afterwards —
+   * Both summary buttons come through here. The figures are emailed to
+   * Bev either way; state.action decides what happens afterwards —
    * a confirmation, or the Calendly booking popup.
    */
   function submitCapture(e) {
@@ -905,17 +906,20 @@
       topic: wantsCall ? 'first-time-buyer-wizard-call' : 'first-time-buyer-wizard-email',
       message: [intro, ''].concat(resultsAsText()).join('\n'),
       website: $('ftbCaptureWebsite').value || '',
-      elapsed_ms: Date.now() - state.openedAt,
-      // Ties the enquiry to everything else this visitor did on the site.
-      visitor_id: trackerId('getVisitorId'),
-      session_id: trackerId('getSessionId')
+      elapsed_ms: Date.now() - state.openedAt
     };
 
-    fetch('/api/contact', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    })
+    var form = $('ftbCaptureForm');
+
+    BMSCaptcha.getToken(form)
+      .then(function (token) {
+        payload.turnstile_token = token;
+        return fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+      })
       .then(function (res) { return res.json(); })
       .then(function (data) {
         if (!data.success) throw new Error(data.error || 'Something went wrong');
@@ -933,6 +937,7 @@
         if (wantsCall) openCalendly(name, email);
       })
       .catch(function (err) {
+        BMSCaptcha.reset(form);
         restoreButtonLabels();
         setButtonsDisabled(false);
         showCaptureError(err.message === 'Failed to fetch'
@@ -982,11 +987,6 @@
     var box = $('ftbCaptureError');
     box.textContent = message;
     box.hidden = false;
-  }
-
-  function trackerId(method) {
-    if (typeof BMSTracker === 'undefined') return null;
-    try { return BMSTracker[method]() || null; } catch (e) { return null; }
   }
 
   // ---------------------------------------------------------------- tracking

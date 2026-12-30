@@ -10,16 +10,20 @@ theme = 'bms-theme'
   email = "info@bmortgageservices.co.uk"
   address = "39 Teddington Gardens, Gloucester, GL4 6RL"
   tagline = "We Make Your Mortgage Simple"
-  brandOrange = "#F05B28"
-  brandCharcoal = "#2D2D2D"
+  brandOrange = "#F15B28"
+  brandCharcoal = "#2D2A28"
   # Openwork financial promotion sign-off date, e.g. "6 October 2026".
   # The approval sentence always renders in the footer; while this is empty it
   # shows "xx/xx/xxxx". Fill this in once the pages are approved and the real
   # date appears site-wide. INPUT NEEDED: Q13
   financialPromotionApprovalDate = ""
-  # Public Google review profile. While empty, the reviews component and the
-  # "rated on Google" badge render nothing at all. INPUT NEEDED: Q6
-  googleReviewUrl = ""
+  # Cloudflare Turnstile (captcha) site key, public by design. This one is
+  # Cloudflare's TEST key, which passes everybody. LAUNCH BLOCKER: replace it
+  # with the real key and set the matching TURNSTILE_SECRET_KEY.
+  turnstileSiteKey = "1x00000000000000000000AA"
+  # Bev's Google profile. Shown in the header and under reviews. While empty,
+  # both links render nothing.
+  googleReviewUrl = "https://share.google/kTKTALWpMFlZ9fD6o"
 
 [params.social]
   facebook = "https://facebook.com/bmortgageservices"
@@ -31,13 +35,14 @@ theme = 'bms-theme'
     name = "Home"
     url = "/"
     weight = 1
-  # The mortgage overview was merged into the homepage, so the dropdown has no
-  # separate "overview" item. While the redesign is in preview the anchors
-  # point at /home-new/; at launch change them to /#moving-home etc.
+  [[menu.main]]
+    name = "About Bev"
+    url = "/about/"
+    weight = 2
   [[menu.main]]
     name = "Mortgages"
-    url = "/home-new/"
-    weight = 2
+    url = "#"
+    weight = 3
     identifier = "mortgages"
   [[menu.main]]
     name = "First-time buyers"
@@ -62,15 +67,15 @@ theme = 'bms-theme'
   [[menu.main]]
     name = "Protection"
     url = "/individuals/protection/"
-    weight = 3
+    weight = 4
   [[menu.main]]
     name = "Employers"
     url = "/employers/"
-    weight = 4
+    weight = 5
   [[menu.main]]
     name = "Tools"
     url = "#"
-    weight = 5
+    weight = 6
     identifier = "tools"
   [[menu.main]]
     name = "Affordability Calculator"

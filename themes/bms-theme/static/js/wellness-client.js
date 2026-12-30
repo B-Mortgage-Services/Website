@@ -469,7 +469,7 @@ function renderGaugeSVG(score, max) {
   var m = max || 100;
   var pct = s / m;
 
-  var ORANGE = '#F05B28';
+  var ORANGE = '#C2410C';
   var CHARCOAL = '#2D2D2D';
   var SLATE = '#64748B';
   var LIGHT_GREY = '#E5E7EB';
@@ -643,7 +643,7 @@ function displayRunway(runway) {
   }
 
   if (calloutEl) {
-    var gradient = 'linear-gradient(135deg, var(--brand-orange) 0%, #D94A1F 100%)';
+    var gradient = 'linear-gradient(135deg, var(--terracotta) 0%, #9A3412 100%)';
     var statusTiers = window.BMS_CONFIG && window.BMS_CONFIG.runwayStatus;
     if (statusTiers) {
       for (var k = 0; k < statusTiers.length; k++) {
@@ -1009,12 +1009,12 @@ function renderCharts(chartData, pillarPercentages) {
           {
             label: 'Your Score',
             data: chartData.radar.userScores,
-            backgroundColor: 'rgba(240, 91, 40, 0.2)',
-            borderColor: '#F05B28',
-            pointBackgroundColor: '#F05B28',
+            backgroundColor: 'rgba(194, 65, 12, 0.2)',
+            borderColor: '#C2410C',
+            pointBackgroundColor: '#C2410C',
             pointBorderColor: '#fff',
             pointHoverBackgroundColor: '#fff',
-            pointHoverBorderColor: '#F05B28'
+            pointHoverBorderColor: '#C2410C'
           },
           {
             label: 'Ideal Score',

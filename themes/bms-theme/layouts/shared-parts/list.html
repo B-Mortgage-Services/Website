@@ -1,0 +1,21 @@
+{{/* Review page for phase 1. Delete once phase 2 uses these parts. */}}
+{{ define "main" }}
+<header class="page-header">
+  <div class="container">
+    <h1>Shared parts, for review</h1>
+    <p class="page-header__subtitle">Not a real page. It shows the pieces later pages will use, and goes when they do.</p>
+  </div>
+</header>
+<section class="section--white">
+  <div class="container">
+    {{ partial "friend-note.html" (dict "text" "Get your paperwork together before you fall in love with a house. It’s much easier to do when you’re not in a hurry.") }}
+  </div>
+</section>
+{{ partial "bev-note.html" (dict
+  "paragraphs" (slice
+    "I’ve bought my own home and I’ve got a young family, so I know how much rides on this, and how little spare time there is to work it all out."
+    "I run my business on my own, on purpose. When you ring, you get me. I’ll explain things in plain English, tell you honestly what’s realistic, and look at the whole picture: the mortgage, your monthly budget, and what would happen if life took a turn.")
+  "linkText" "A bit more about me" "linkUrl" "/about/") }}
+{{ partial "reviews.html" (dict) }}
+{{ partial "closing-block.html" . }}
+{{ end }}

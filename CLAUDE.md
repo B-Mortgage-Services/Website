@@ -316,6 +316,41 @@ curl -sI https://bmortgageservices.co.uk/contact/ | grep -i age
 
 ---
 
+## Bev redesign (branch `bev-redesign`, from December 2026)
+
+The site is being rebuilt in Bev's own voice, in five phases, from a build plan
+Phil holds outside the repo. Phase 1 (look and shared parts) is done.
+
+- **Colours:** terracotta `--terracotta` for buttons and links, `--garden-green`
+  for large bands and secondary buttons, cream `--cream` for the page.
+  `--brand-orange` is for small accents only and never goes behind white text.
+  On dark backgrounds use `--accent-on-dark` for links.
+- **Type:** headings are Lora and Bev's sign-off is Caveat, both self-hosted in
+  `themes/bms-theme/static/fonts/`.
+- **Shared parts:** `friend-note.html`, `bev-note.html`, `reviews.html` and
+  `closing-block.html`. `/shared-parts/` shows them all; delete it once phase 2
+  uses them.
+
+## Enquiries
+
+The contact form, the affordability quote form and the first-time buyer wizard
+all post to `/api/contact`, which checks a Cloudflare Turnstile captcha and then
+**emails** the enquiry through SendGrid. **Nothing is stored and nothing goes to
+the CRM**, whose link was removed in December 2026. If the email fails, the
+visitor sees an error, because there is no other copy.
+
+Needs all four variables, in Preview and Production separately:
+`SENDGRID_API_KEY`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL` (verified in
+SendGrid) and `TURNSTILE_SECRET_KEY`. If any is missing the form returns 503.
+The public site key is `turnstileSiteKey` in `hugo.toml`; it is Cloudflare's
+always-pass test key until the real one replaces it.
+
+To add the captcha to another form, put `<div data-bms-captcha></div>` inside it
+and get a token from `BMSCaptcha.getToken(form)`. See `bms-captcha.js`.
+
+The visitor tracker and the wellness check still use Supabase. Older notes below
+that describe enquiries going to `contact_enquiries` are out of date.
+
 ## Build & Development Commands
 
 ```bash
@@ -459,10 +494,10 @@ First-time buyer relief requires that **every** buyer is a first-time buyer, so 
 - The root carries `class="wellness-modal ftb-wizard"`. `.wellness-modal` is the shared modal chrome; the name is historical and means "modal", not "wellness".
 - Triggers are ordinary links to `/affordability-calculator/` carrying `data-ftb-open`, so they still work with JavaScript off.
 - Tracking is step-gated: `trackToolComplete` fires once, on reaching the summary with a real income, latched so revisiting the step cannot fire it again.
-- The summary offers two actions, **Email my results to me** and **Arrange a call**. Both save the figures to `contact_enquiries` via `/api/contact` with the `visitor_id` attached, so the enquiry ties back to everything else that visitor did. They differ only in `topic` and in what happens next.
+- The summary offers two actions, **Email my results to me** and **Arrange a call**. Both email the figures to Bev via `/api/contact`. They differ only in `topic` and in what happens next.
 - **Arrange a call** then opens the Calendly popup (`Calendly.initPopupWidget`, the same widget the rest of the site uses) pre-filled with the name and email just entered. The page must load the Calendly assets in its `head` block. If the widget script has not loaded, it falls back to opening the booking page in a new tab.
-- Details are collected *before* Calendly rather than after. That is not an extra hurdle: Calendly needs a name and email to book anyway, and `contact_enquiries` requires both at database level, so there is no way to record the enquiry without them. Collecting them first means they are pre-filled into Calendly, so the visitor types less, not more.
-- **There is no email sending in this project.** `SENDGRID_API_KEY` is set as a Production secret but no code reads it. The success copy therefore says *an adviser will email your results*, which is true. **Do not reword it to promise an automated email until that is actually built** — see Todo.md.
+- Details are collected *before* Calendly rather than after. That is not an extra hurdle: Calendly needs a name and email to book anyway. Collecting them first means they are pre-filled into Calendly, so the visitor types less, not more.
+- **The site emails Bev, not the visitor.** The success copy therefore says *an adviser will email your results*, which is true. **Do not reword it to promise an automated email until that is actually built** — see Todo.md.
 - There is no print button. The browser's own print command is handled by print rules keyed off `body.ftb-wizard-open`, which hide the page behind the modal and let the summary flow across pages. Without them printing gives one clipped screenful over the page behind.
 
 ### Watch out: unscoped selectors across modals
@@ -484,7 +519,7 @@ First-time buyer relief requires that **every** buyer is a first-time buyer, so 
 - `SUPABASE_SERVICE_ROLE_KEY` — Optional. Without it `getAdminClient()` silently
   falls back to the anon client, so storage and PDF writes fail on RLS rather
   than erroring clearly.
-- `SENDGRID_API_KEY` — Email delivery (documented, not yet read by any function)
+- `SENDGRID_API_KEY`, `ENQUIRY_TO_EMAIL`, `ENQUIRY_FROM_EMAIL`, `TURNSTILE_SECRET_KEY` — see "Enquiries"
 - `REPORT_BASE_URL` — `http://localhost:8788/wellness/report/` locally,
   the deployment's own origin otherwise
 

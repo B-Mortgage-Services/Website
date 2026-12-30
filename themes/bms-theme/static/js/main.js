@@ -77,6 +77,22 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   });
 
+  // Escape closes whatever is open and puts focus back on its button
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Escape') return;
+    var openItem = document.querySelector('.nav__item--open');
+    if (navList && navList.classList.contains('nav__list--open')) {
+      navList.classList.remove('nav__list--open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      navToggle.focus();
+    } else if (openItem) {
+      var btn = openItem.querySelector('.nav__link--dropdown');
+      openItem.classList.remove('nav__item--open');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+  });
+
   // Close dropdowns when clicking outside (desktop only)
   document.addEventListener('click', function(e) {
     if (!e.target.closest('.nav__item--dropdown') && !e.target.closest('.nav__toggle')) {
